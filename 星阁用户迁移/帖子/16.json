@@ -1,0 +1,20 @@
+{
+    "id": 16,
+    "author": {
+        "id": 3
+    },
+    "post": {
+        "title": "mc\u6574\u5408\u5305",
+        "content": "$wsen0$",
+        "comment_num": 1,
+        "comments": [
+            {
+                "commentator": {
+                    "id": 21
+                },
+                "content": "\u60f3\u8981yueyan\u76845600\n"
+            }
+        ]
+    },
+    "time": "2025-06-03"
+}

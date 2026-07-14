@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "iconfont-user-space"; /* Project id  */
+  src: url('iconfont.ttf?t=1770945703624') format('truetype');
+}
+
+.iconfont-user-space {
+  font-family: "iconfont-user-space" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-friendadd:before {
+  content: "\e6ca";
+}
+
+.icon-exit:before {
+  content: "\e672";
+}
+
+.icon-setting:before {
+  content: "\e623";
+}
+

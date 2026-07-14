@@ -1,0 +1,906 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智慧食堂注册</title>
+    <style>
+        .contain {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f2f2f8;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden !important;
+        }
+
+        .main-box {
+            width: 600px;
+            background: white;
+            box-shadow: 0 0px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden !important;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: show 0.3s ease;
+        }
+
+        @keyframes show {
+            0% {
+                transform: translateY(8px) scale(0.9);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .step-container {
+            transition: all 0.5s ease;
+        }
+
+        .step-hidden {
+            display: none;
+        }
+
+        .step-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5px;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .slide-out-left {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .step-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .step-description {
+            font-size: 14px;
+            color: #7f8c8d;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form {
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-sizing: border-box;
+            /* 核心修复：去除输入框光标 */
+            caret-color: transparent;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: #bdc3c7;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #2980b9 0%, #1f6399 100%);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back-link a {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-link a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .step-dot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ecf0f1;
+            color: #7f8c8d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin-bottom: 6px;
+        }
+
+        .step-dot.active .step-number {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 0 0 5px rgba(52, 152, 219, 0.2);
+        }
+
+        .step-label {
+            font-size: 13px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .step-dot.active .step-label {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        .step-line {
+            width: 80px;
+            height: 2px;
+            background: #ecf0f1;
+            margin: 0 15px;
+            position: relative;
+            top: -18px;
+        }
+
+        html,
+        body {
+            overflow: hidden !important;
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #app {
+            overflow: hidden !important;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* 错误提示框样式 */
+        .error-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100%);
+            background: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .error-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* 媒体查询：手机适配 */
+        @media screen and (max-width: 768px) {
+            .contain {
+                align-items: flex-start;
+                padding-top: 40px;
+            }
+
+            .main-box {
+                width: 100%;
+                max-width: 400px;
+                min-height: 380px;
+                border-radius: 15px;
+                padding: 20px;
+                box-shadow: 0 0px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .step-title {
+                font-size: 20px;
+                margin-bottom: 6px;
+            }
+
+            .step-description {
+                font-size: 13px;
+                margin-bottom: 20px;
+            }
+
+            .form {
+                max-width: 100%;
+                padding: 0 10px;
+            }
+
+            .form-group {
+                margin-bottom: 12px;
+            }
+
+            .form-group input {
+                padding: 11px 13px;
+                font-size: 15px;
+                border-radius: 8px;
+            }
+
+            .btn-primary {
+                padding: 13px;
+                font-size: 15px;
+                border-radius: 8px;
+                margin-top: 8px;
+            }
+
+            .back-link a {
+                font-size: 13px;
+            }
+
+            .step-indicator {
+                margin-top: 15px;
+                padding-top: 12px;
+            }
+
+            .step-number {
+                width: 32px;
+                height: 32px;
+                font-size: 15px;
+                margin-bottom: 5px;
+            }
+
+            .step-label {
+                font-size: 12px;
+            }
+
+            .step-line {
+                width: 50px;
+                margin: 0 10px;
+                top: -16px;
+            }
+
+            .error-toast {
+                width: 90%;
+                max-width: 320px;
+                text-align: center;
+                padding: 10px 16px;
+                font-size: 13px;
+                top: 10px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .contain {
+                padding: 10px;
+                padding-top: 30px;
+            }
+
+            .main-box {
+                padding: 18px 15px;
+                min-height: 350px;
+                border-radius: 12px;
+            }
+
+            .step-title {
+                font-size: 18px;
+                margin-bottom: 5px;
+            }
+
+            .step-description {
+                font-size: 12px;
+                margin-bottom: 18px;
+            }
+
+            .form {
+                padding: 0 5px;
+            }
+
+            .form-group input {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+
+            .btn-primary {
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .step-number {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+            }
+
+            .step-label {
+                font-size: 11px;
+            }
+
+            .step-line {
+                width: 40px;
+                margin: 0 8px;
+                top: -15px;
+            }
+
+            .error-toast {
+                padding: 8px 14px;
+                font-size: 12px;
+                border-radius: 6px;
+            }
+        }
+
+        @media screen and (max-width: 360px) {
+            .main-box {
+                padding: 15px 12px;
+                min-height: 320px;
+            }
+
+            .step-title {
+                font-size: 17px;
+            }
+
+            .step-description {
+                font-size: 11px;
+                margin-bottom: 15px;
+            }
+
+            .form-group input {
+                padding: 9px 11px;
+                font-size: 13px;
+            }
+
+            .btn-primary {
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            .step-indicator {
+                margin-top: 12px;
+                padding-top: 10px;
+            }
+
+            .step-number {
+                width: 28px;
+                height: 28px;
+                font-size: 13px;
+            }
+
+            .step-label {
+                font-size: 10px;
+            }
+
+            .step-line {
+                width: 30px;
+                margin: 0 6px;
+                top: -14px;
+            }
+        }
+
+        /* 横屏模式适配 */
+        @media screen and (max-height: 500px) and (orientation: landscape) {
+            .contain {
+                align-items: flex-start;
+                padding-top: 20px;
+                padding-bottom: 20px;
+            }
+
+            .main-box {
+                min-height: 300px;
+                padding: 15px;
+            }
+
+            .step-indicator {
+                margin-top: 10px;
+                padding-top: 10px;
+            }
+
+            .step-title {
+                font-size: 18px;
+                margin-bottom: 5px;
+            }
+
+            .step-description {
+                margin-bottom: 15px;
+                font-size: 12px;
+            }
+
+            .form-group {
+                margin-bottom: 8px;
+            }
+
+            .btn-primary {
+                padding: 10px;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 全局错误提示框 -->
+    <div id="errorToast" class="error-toast"></div>
+
+    <div class="contain">
+        <div class="main-box">
+            <!-- 步骤1：智慧食堂验证 -->
+            <div id="step1" class="step-container">
+                <div class="step-content">
+                    <h2 class="step-title">智慧食堂验证</h2>
+                    <p class="step-description">请输入您的账号和密码</p>
+                    <form id="canteenForm" class="form">
+                        <div class="form-group">
+                            <input id="canteen-username" type="text" placeholder="账号" />
+                        </div>
+                        <div class="form-group">
+                            <input id="canteen-password" type="password" placeholder="密码" />
+                        </div>
+                        <button type="submit" id="canteenSubmit" class="btn-primary">
+                            验证并继续
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 步骤2：注册账号 -->
+            <div id="step2" class="step-container step-hidden">
+                <div class="step-content slide-in-right">
+                    <h2 class="step-title">注册账号</h2>
+                    <p class="step-description">请设置您的用户名和密码</p>
+                    <form id="registerForm" class="form">
+                        <div class="form-group">
+                            <input id="username" type="text" placeholder="用户名" />
+                        </div>
+                        <div class="form-group">
+                            <input id="password" type="password" placeholder="注册密码" />
+                        </div>
+                        <div class="form-group">
+                            <input id="confirm-password" type="password" placeholder="确认密码" />
+                        </div>
+                        <button type="submit" id="registerSubmit" class="btn-primary">
+                            完成注册
+                        </button>
+                        <div class="back-link">
+                            <a href="#" id="backLink">返回上一步</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 进度指示器 -->
+            <div class="step-indicator">
+                <div id="dot1" class="step-dot active">
+                    <span class="step-number">1</span>
+                    <span class="step-label">智慧食堂验证</span>
+                </div>
+                <div class="step-line"></div>
+                <div id="dot2" class="step-dot">
+                    <span class="step-number">2</span>
+                    <span class="step-label">注册账号</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/smart_school_register/forge.min.js"></script>
+    <script>
+        // 全局状态
+        let idcardIdentification = '';
+        let rsaIdentification = '';
+
+        // DOM 元素
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const dot1 = document.getElementById('dot1');
+        const dot2 = document.getElementById('dot2');
+        const backLink = document.getElementById('backLink');
+        const canteenFormEl = document.getElementById('canteenForm');
+        const registerFormEl = document.getElementById('registerForm');
+        const canteenSubmitBtn = document.getElementById('canteenSubmit');
+        const registerSubmitBtn = document.getElementById('registerSubmit');
+        const errorToast = document.getElementById('errorToast');
+
+        // 显示错误提示
+        function showError(message) {
+            errorToast.textContent = message || '操作失败，请重试';
+            errorToast.classList.add('show');
+            setTimeout(() => {
+                errorToast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 工具函数
+        function base64Encode(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binary = '';
+            bytes.forEach(b => binary += String.fromCharCode(b));
+            return btoa(binary);
+        }
+
+        function generateRandomRsaId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < 16; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function pemToArrayBuffer(pem) {
+            if (!pem) throw new Error('PEM字符串为空');
+            let b64 = pem
+                .replace(/-----BEGIN PUBLIC KEY-----\n?/, '')
+                .replace(/-----END PUBLIC KEY-----\n?/, '')
+                .replace(/\n/g, '');
+            const binary = atob(b64);
+            const buffer = new ArrayBuffer(binary.length);
+            const view = new Uint8Array(buffer);
+            for (let i = 0; i < binary.length; i++) {
+                view[i] = binary.charCodeAt(i);
+            }
+            return buffer;
+        }
+
+        function encryptWithPublicKey(plaintext, publicKeyPem) {
+            return new Promise((resolve, reject) => {
+                try {
+                    console.log('🔑 开始加密...');
+                    console.log('明文:', plaintext.substring(0, 20) + '...');
+                    console.log('公钥前100字符:', publicKeyPem.substring(0, 100) + '...');
+
+                    // 1. 清理公钥（保持换行符）
+                    const cleanKey = publicKeyPem.trim();
+
+                    // 2. 使用 forge 解析公钥
+                    const publicKey = forge.pki.publicKeyFromPem(cleanKey);
+
+                    // 3. 关键：使用 RSA-OAEP with SHA256（与后端完全匹配）
+                    const encrypted = publicKey.encrypt(plaintext, 'RSA-OAEP', {
+                        md: forge.md.sha256.create(),      // SHA-256 哈希算法
+                        mgf1: {                            // MGF1 掩码生成函数
+                            md: forge.md.sha256.create()   // 同样使用 SHA-256
+                        }
+                    });
+
+                    // 4. 转换为 Base64
+                    const encryptedBase64 = forge.util.encode64(encrypted);
+
+                    // 5. 验证长度
+                    console.log('📏 加密后Base64长度:', encryptedBase64.length);
+                    console.log('📏 加密后Base64前100字符:', encryptedBase64.substring(0, 100) + '...');
+
+                    // 6. 验证 Base64 格式
+                    try {
+                        forge.util.decode64(encryptedBase64);
+                        console.log('✅ Base64 格式验证通过');
+                    } catch (e) {
+                        console.warn('⚠️ Base64 格式可能有问题:', e.message);
+                    }
+
+                    resolve(encryptedBase64);
+
+                } catch (error) {
+                    console.error('❌ 加密失败:', error);
+                    reject(new Error(`加密失败: ${error.message}`));
+                }
+            });
+            }
+
+        // 切换步骤
+        function showStep(step) {
+            if (step === 1) {
+                step1.classList.remove('step-hidden');
+                step2.classList.add('step-hidden');
+                dot1.classList.add('active');
+                dot2.classList.remove('active');
+            } else if (step === 2) {
+                step1.classList.add('step-hidden');
+                step2.classList.remove('step-hidden');
+                dot1.classList.remove('active');
+                dot2.classList.add('active');
+                // 触发动画
+                const content = step2.querySelector('.step-content');
+                content.classList.remove('slide-in-right');
+                void content.offsetWidth; // 强制重排
+                content.classList.add('slide-in-right');
+            }
+        }
+
+        // 返回第一步
+        backLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showStep(1);
+        });
+
+        // 智慧食堂验证
+        canteenFormEl.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const idcard = document.getElementById('canteen-username').value.trim();
+            const password = document.getElementById('canteen-password').value;
+
+            if (!idcard || !password) {
+                showError('请输入身份证号和验证密码');
+                return;
+            }
+
+            canteenSubmitBtn.disabled = true;
+            canteenSubmitBtn.textContent = '验证中...';
+
+            try {
+                const response = await fetch('/api/auth/smart_school/verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ idcard, password })
+                });
+
+                const responseText = await response.text();
+                let result;
+
+                try {
+                    result = JSON.parse(responseText);
+                } catch (parseError) {
+                    // 如果响应不是JSON格式，直接显示原始文本
+                    throw new Error(responseText || `请求失败：${response.status}`);
+                }
+
+                // 优先检查detail字段
+                if (result.detail) {
+                    throw new Error(result.detail);
+                }
+
+                // 然后检查其他可能的错误字段
+                if (result.message && result.message !== 'success') {
+                    throw new Error(result.message);
+                }
+
+                if (result.code && result.code !== 200) {
+                    throw new Error(result.message || '验证失败');
+                }
+
+                if (!result.data || !result.data.identification) {
+                    throw new Error('验证失败，未获取到验证标识');
+                }
+
+                idcardIdentification = result.data.identification;
+                showStep(2);
+            } catch (err) {
+                showError(err.message || '验证失败，请检查身份证号和密码');
+                console.error(err);
+            } finally {
+                canteenSubmitBtn.disabled = false;
+                canteenSubmitBtn.textContent = '验证并继续';
+            }
+        });
+
+        // 注册提交
+        registerFormEl.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const pwd = document.getElementById('password').value;
+            const confirmPwd = document.getElementById('confirm-password').value;
+
+            if (!username || !pwd) {
+                showError('请输入用户名和密码');
+                return;
+            }
+            if (pwd !== confirmPwd) {
+                showError('两次输入的密码不一致');
+                return;
+            }
+            if (!idcardIdentification) {
+                showError('请先完成智慧食堂验证');
+                return;
+            }
+
+            registerSubmitBtn.disabled = true;
+            registerSubmitBtn.textContent = '注册中...';
+
+            try {
+                rsaIdentification = generateRandomRsaId();
+                const pubKeyRes = await fetch(`/api/encrypt/public_key?identification=${rsaIdentification}`);
+
+                if (!pubKeyRes.ok) {
+                    const errorText = await pubKeyRes.text();
+                    try {
+                        const errorJson = JSON.parse(errorText);
+                        if (errorJson.detail) {
+                            throw new Error(errorJson.detail);
+                        }
+                    } catch (parseError) {
+                        // 如果不是JSON格式，使用状态码
+                        throw new Error(`获取公钥失败：${pubKeyRes.status}`);
+                    }
+                    throw new Error('获取公钥失败');
+                }
+
+                const pubKeyText = await pubKeyRes.text();
+                let pubKeyData;
+
+                try {
+                    pubKeyData = JSON.parse(pubKeyText);
+                } catch (parseError) {
+                    throw new Error('公钥响应格式错误');
+                }
+
+                // 优先检查detail字段
+                if (pubKeyData.detail) {
+                    throw new Error(pubKeyData.detail);
+                }
+
+                if (pubKeyData.message && pubKeyData.message !== 'success') {
+                    throw new Error(pubKeyData.message);
+                }
+
+                if (pubKeyData.code && pubKeyData.code !== 200) {
+                    throw new Error(pubKeyData.message || '获取公钥失败');
+                }
+
+                let publicKeyPem = '';
+                if (typeof pubKeyData.data === 'string') {
+                    publicKeyPem = pubKeyData.data;
+                } else if (pubKeyData.data && typeof pubKeyData.data === 'object') {
+                    publicKeyPem = pubKeyData.data.public_key || pubKeyData.data.key || '';
+                }
+                if (!publicKeyPem) {
+                    throw new Error('无法提取公钥');
+                }
+
+                const base64Pwd = base64Encode(pwd);
+                const encryptedPwd = await encryptWithPublicKey(base64Pwd, publicKeyPem);
+
+                const regRes = await fetch('/api/auth/smart_school/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        idcard_identification: idcardIdentification,
+                        rsa_identification: rsaIdentification,
+                        username,
+                        password: encryptedPwd
+                    })
+                });
+
+                const regText = await regRes.text();
+                let regResult;
+
+                try {
+                    regResult = JSON.parse(regText);
+                } catch (parseError) {
+                    throw new Error(regText || `注册失败：${regRes.status}`);
+                }
+
+                // 特别处理"智慧食堂账户已经被使用"的情况
+                if (regResult.detail) {
+                    // 检查是否是特定的错误消息
+                    if (regResult.detail.includes('智慧食堂账户已经被使用') || regResult.detail.includes('智慧食堂验证已过期')) {
+                        showError('该智慧食堂账户已被注册，请返回第一步重新验证');
+                        // 重置智慧食堂验证信息
+                        document.getElementById('canteen-username').value = '';
+                        document.getElementById('canteen-password').value = '';
+                        document.getElementById('username').value = '';
+                        document.getElementById('password').value = '';
+                        document.getElementById('confirm-password').value = '';
+                        idcardIdentification = '';
+                        showStep(1);
+                        return;
+                    }
+                    throw new Error(regResult.detail);
+                }
+
+                if (regResult.message && regResult.message !== 'success') {
+                    throw new Error(regResult.message);
+                }
+
+                if (regResult.code && regResult.code !== 200) {
+                    throw new Error(regResult.message || '注册失败');
+                }
+
+                alert('注册成功！请关闭此页面前往登录');
+                // 重置所有表单
+                document.getElementById('canteen-username').value = '';
+                document.getElementById('canteen-password').value = '';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                document.getElementById('confirm-password').value = '';
+                idcardIdentification = '';
+                rsaIdentification = '';
+                showStep(1);
+            } catch (err) {
+                // 如果不是"智慧食堂账户已经被使用"的错误，显示普通错误
+                if (!err.message.includes('智慧食堂账户已经被使用')) {
+                    showError(err.message || '注册失败，请稍后重试');
+                }
+                console.error(err);
+            } finally {
+                registerSubmitBtn.disabled = false;
+                registerSubmitBtn.textContent = '完成注册';
+            }
+        });
+
+        // 初始化
+        showStep(1);
+    </script>
+</body>
+
+</html>

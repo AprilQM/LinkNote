@@ -1,0 +1,77 @@
+@font-face {
+  font-family: "iconfont-chat"; /* Project id  */
+  src: url('iconfont.ttf?t=1771653728669') format('truetype');
+}
+
+.iconfont-chat {
+  font-family: "iconfont-chat" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-user:before {
+  content: "\e608";
+}
+
+.icon-file:before {
+  content: "\e7bb";
+}
+
+.icon-video:before {
+  content: "\e7da";
+}
+
+.icon-pushpin:before {
+  content: "\e7e3";
+}
+
+.icon-emoji:before {
+  content: "\e6f6";
+}
+
+.icon-trash:before {
+  content: "\e738";
+}
+
+.icon-add:before {
+  content: "\e601";
+}
+
+.icon-picture:before {
+  content: "\e67c";
+}
+
+.icon-chat:before {
+  content: "\e69d";
+}
+
+.icon-tongzhiNotice:before {
+  content: "\e7ce";
+}
+
+.icon-close:before {
+  content: "\e621";
+}
+
+.icon-settings:before {
+  content: "\e615";
+}
+
+.icon-mute:before {
+  content: "\e82c";
+}
+
+.icon-arrow-left:before {
+  content: "\e989";
+}
+
+.icon-check:before {
+  content: "\e9b0";
+}
+
+.icon-search:before {
+  content: "\ea56";
+}
+

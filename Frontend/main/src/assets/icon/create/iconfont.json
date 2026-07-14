@@ -1,0 +1,51 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "2206373",
+      "name": "icon-link",
+      "font_class": "link",
+      "unicode": "e62a",
+      "unicode_decimal": 58922
+    },
+    {
+      "icon_id": "5929357",
+      "name": "picture",
+      "font_class": "picture",
+      "unicode": "e682",
+      "unicode_decimal": 59010
+    },
+    {
+      "icon_id": "10343173",
+      "name": "Files",
+      "font_class": "Files",
+      "unicode": "e756",
+      "unicode_decimal": 59222
+    },
+    {
+      "icon_id": "11231999",
+      "name": "video",
+      "font_class": "video",
+      "unicode": "e7bb",
+      "unicode_decimal": 59323
+    },
+    {
+      "icon_id": "12830738",
+      "name": "create",
+      "font_class": "create",
+      "unicode": "e66e",
+      "unicode_decimal": 58990
+    },
+    {
+      "icon_id": "40075874",
+      "name": "paragraphIcon-copy",
+      "font_class": "paragraphIcon_active",
+      "unicode": "e510",
+      "unicode_decimal": 58640
+    }
+  ]
+}

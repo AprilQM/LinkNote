@@ -1,0 +1,32 @@
+{
+    "id": 3,
+    "author": {
+        "id": 66
+    },
+    "post": {
+        "title": "\u6a58\u5b50",
+        "content": "$7h8wo$",
+        "comment_num": 4,
+        "comments": [
+            {
+                "commentator": {
+                    "id": 66
+                },
+                "content": "\u62dc\u62dc\u6a58\u5b50\u82f1\u8bed\u8003150\u2014\u2014sk\u7684\u9b45\u529b"
+            },
+            {
+                "commentator": {
+                    "id": 3
+                },
+                "content": "\u62dc\u62dc\u6a58\u5b50\u82f1\u8bed\u8003150\u2014\u2014sk\u7684\u9b45\u529b"
+            },
+            {
+                "commentator": {
+                    "id": 2
+                },
+                "content": "\u62dc\u62dc\u6a58\u5b50\u82f1\u8bed\u8003150\u2014\u2014sk\u7684\u9b45\u529b"
+            }
+        ]
+    },
+    "time": "2025-05-25"
+}

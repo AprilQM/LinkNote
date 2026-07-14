@@ -1,0 +1,37 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "6598316",
+      "name": "comment",
+      "font_class": "comment",
+      "unicode": "e8e8",
+      "unicode_decimal": 59624
+    },
+    {
+      "icon_id": "44344645",
+      "name": "浏览量",
+      "font_class": "liulanliang",
+      "unicode": "e603",
+      "unicode_decimal": 58883
+    },
+    {
+      "icon_id": "44780190",
+      "name": "dislike_line",
+      "font_class": "dislike",
+      "unicode": "e62e",
+      "unicode_decimal": 58926
+    },
+    {
+      "icon_id": "44780244",
+      "name": "like_line",
+      "font_class": "like",
+      "unicode": "e631",
+      "unicode_decimal": 58929
+    }
+  ]
+}

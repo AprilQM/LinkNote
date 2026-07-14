@@ -1,0 +1,14 @@
+[common]
+server_addr = "139.224.222.205"
+server_port = 7000
+token = "xK9#mQ!vL2$pN8@wR5&zT7*YfE3^hG6"
+
+[web]
+type = "http"
+local_port = 80
+custom_domains = "139.224.222.205"
+
+[mysql_3306]
+type = "tcp"
+local_port = 3306
+remote_port = 3306

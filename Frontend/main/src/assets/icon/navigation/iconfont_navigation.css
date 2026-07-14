@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "iconfont-navigation"; /* Project id  */
+  src: url('iconfont.ttf?t=1766683464439') format('truetype');
+}
+
+.iconfont-navigation {
+  font-family: "iconfont-navigation" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-ts-tubiao_net:before {
+  content: "\e721";
+}
+
+.icon-chat:before {
+  content: "\e69d";
+}
+
+.icon-arrow:before {
+  content: "\e695";
+}
+
+.icon-icon_edm_create:before {
+  content: "\e637";
+}
+
+.icon-User:before {
+  content: "\e60d";
+}
+
+.icon-search:before {
+  content: "\e626";
+}
+

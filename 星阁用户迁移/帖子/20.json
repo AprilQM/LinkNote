@@ -1,0 +1,26 @@
+{
+    "id": 20,
+    "author": {
+        "id": 18
+    },
+    "post": {
+        "title": "\uff1f",
+        "content": "\uff1f",
+        "comment_num": 2,
+        "comments": [
+            {
+                "commentator": {
+                    "id": 2
+                },
+                "content": "\uff1f"
+            },
+            {
+                "commentator": {
+                    "id": 3
+                },
+                "content": "?\n\n"
+            }
+        ]
+    },
+    "time": "2025-07-03"
+}

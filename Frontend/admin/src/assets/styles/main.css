@@ -1,0 +1,42 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+    min-width: 100vw;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+html {
+    box-sizing: border-box;
+}
+
+#app {
+    box-sizing: border-box;
+}
+:root{
+    --primary-blue_1:  #0070f0;
+    --primary-blue_2:  #348bef;
+    --primary-blue_3:  #589dec;
+    --primary-blue_4:  #83b2e8;
+    --primary-blue_5:  #accbed;
+    --primary-blue_6:  #ddebfa;
+    --primary-blue_7:  #ecf5ff;
+    --primary-grey_1: #666666;
+    --primary-grey_2: #8d8d8d;
+    --primary-grey_3: #aeaeae;
+    --primary-grey_4: #c9c9c9;
+    --primary-grey_5: #e7e7e7;
+    --primary-grey_6: #f2f2f2;
+    --primary-grey_7: #ffffff;
+    --secondary-orange_1: #ffc36b;
+    --secondary-orange_2: #fecd82;
+    --secondary-orange_3: #fcd7a0;
+    --secondary-orange_4: #ffe2b7;
+    --secondary-orange_5: #ffeacb;
+    --secondary-orange_6: #fff3e2;
+    --secondary-orange_7: #fff8ef;
+    --primary-hover: #ddebfa;
+    --primary-shadow: #d6e0eb;
+    --primary-active: #d9ebff;
+}

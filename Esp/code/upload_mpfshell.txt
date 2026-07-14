@@ -1,0 +1,31 @@
+open com9
+put modules/__init__.py /modules/__init__.py
+put modules/config.py /modules/config.py
+put modules/wifi.py /modules/wifi.py
+put modules/http_client.py /modules/http_client.py
+put modules/ntp_client.py /modules/ntp_client.py
+put modules/web_server.py /modules/web_server.py
+put modules/es8311.py /modules/es8311.py
+put modules/qr_generator.py /modules/qr_generator.py
+put modules/audio_player.py /modules/audio_player.py
+put modules/message_poller.py /modules/message_poller.py
+put modules/gesture_controller.py /modules/gesture_controller.py
+put modules/display_manager.py /modules/display_manager.py
+mkdir /resources
+mkdir /resources/audio
+mkdir /resources/fonts
+mkdir /resources/config
+mkdir /resources/documentation
+put resources/audio/message_alert.raw /resources/audio/message_alert.raw
+put resources/audio/wake_success.raw /resources/audio/wake_success.raw
+put resources/audio/command_success.raw /resources/audio/command_success.raw
+put resources/audio/command_error.raw /resources/audio/command_error.raw
+put resources/fonts/font_12.bin /resources/fonts/font_12.bin
+put resources/fonts/font_index.txt /resources/fonts/font_index.txt
+put resources/config/config.html /resources/config/config.html
+put resources/documentation/audio_readme.md /resources/documentation/audio_readme.md
+put resources/documentation/font_readme.md /resources/documentation/font_readme.md
+ls /modules
+ls /resources
+close
+exit

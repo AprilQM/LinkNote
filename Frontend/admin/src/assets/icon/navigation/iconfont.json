@@ -1,0 +1,44 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "8040233",
+      "name": "ts-图标_net",
+      "font_class": "ts-tubiao_net",
+      "unicode": "e721",
+      "unicode_decimal": 59169
+    },
+    {
+      "icon_id": "16618014",
+      "name": "chat",
+      "font_class": "chat",
+      "unicode": "e69d",
+      "unicode_decimal": 59037
+    },
+    {
+      "icon_id": "21712494",
+      "name": "arrow",
+      "font_class": "arrow",
+      "unicode": "e695",
+      "unicode_decimal": 59029
+    },
+    {
+      "icon_id": "24344709",
+      "name": "icon_edm_create",
+      "font_class": "icon_edm_create",
+      "unicode": "e637",
+      "unicode_decimal": 58935
+    },
+    {
+      "icon_id": "44044024",
+      "name": "search",
+      "font_class": "search",
+      "unicode": "e626",
+      "unicode_decimal": 58918
+    }
+  ]
+}

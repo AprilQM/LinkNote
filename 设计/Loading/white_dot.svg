@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18.41 18.41">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <path id="link_dot" class="cls-1" d="M9.21.5C4.4.5.5,4.4.5,9.21s3.9,8.71,8.71,8.71,8.71-3.9,8.71-8.71S14.02.5,9.21.5ZM9.21,12.62c-1.89,0-3.42-1.53-3.42-3.42s1.53-3.42,3.42-3.42,3.42,1.53,3.42,3.42-1.53,3.42-3.42,3.42Z"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="70" cy="70" r="50" fill="#4CAF50" />
+  <path d="M50 70 L65 85 L90 60" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"
+    stroke-linejoin="round" />
+  <circle cx="70" cy="5" r="3" fill="#348bef" opacity="0.6" />
+  <circle cx="116" cy="24" r="3" fill="#348bef" opacity="0.6" />
+  <circle cx="135" cy="70" r="3" fill="#348bef" opacity="0.6" />
+  <circle cx="116" cy="116" r="3" fill="#348bef" opacity="0.6" />
+  <circle cx="70" cy="135" r="3" fill="#348bef" opacity="0.6" />
+  <circle cx="24" cy="116" r="3" fill="#348bef" opacity="0.6" />
+  <circle cx="5" cy="70" r="3" fill="#348bef" opacity="0.6" />
+  <circle cx="24" cy="24" r="3" fill="#348bef" opacity="0.6" />
+
+  <circle cx="93" cy="12" r="1.5" fill="#ffc36b" opacity="0.4" />
+  <circle cx="128" cy="43" r="1.5" fill="#ffc36b" opacity="0.4" />
+  <circle cx="128" cy="97" r="1.5" fill="#ffc36b" opacity="0.4" />
+  <circle cx="93" cy="128" r="1.5" fill="#ffc36b" opacity="0.4" />
+  <circle cx="47" cy="128" r="1.5" fill="#ffc36b" opacity="0.4" />
+  <circle cx="12" cy="97" r="1.5" fill="#ffc36b" opacity="0.4" />
+  <circle cx="12" cy="43" r="1.5" fill="#ffc36b" opacity="0.4" />
+  <circle cx="47" cy="12" r="1.5" fill="#ffc36b" opacity="0.4" />
+</svg>

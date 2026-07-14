@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg t="1772151294368" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2373" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200">
+    <!-- 用g标签包裹路径，先平移到中心，旋转后再平移回去，兼容性更好 -->
+    <g transform="translate(512,512) rotate(180) translate(-512,-512)">
+        <path d="M658.56 557.392L322.536 221.384l45.248-45.256 336.016 336.008z" p-id="2374"></path>
+        <path d="M704.088 512.2L364.12 852.16l-45.256-45.248 339.976-339.976z" p-id="2375"></path>
+    </g>
+</svg>

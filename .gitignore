@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+
+# Node / Frontend
+node_modules/
+.npm/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Nginx
+nginx-1.28.0/logs/
+
+# Frp
+frp/frpc
+frp/frps
+
+# Test output
+test/

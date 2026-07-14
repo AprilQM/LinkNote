@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语链 | 验证邮箱</title>
+    <style>
+        body{
+            font-family: "Microsoft Yahei", Arial, sans-serif;
+            margin: 0;
+            background-color: #ecf0f3;
+        }
+        #bg{
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        #view{
+            width: 400px;
+            height: 264px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            transform: scale(0.8);
+        }
+        #icon{
+            position: relative;
+            height: 140px;
+            display: flex;
+            justify-content: center;
+        }
+        #icon svg{
+            width: 80px;
+            transition: 0.3s transform cubic-bezier(.41,.29,0,1.25), 0.3s all ease;
+            position: absolute;
+        }
+        #title{
+            width: 100%;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+        #desc{
+            width: 100%;
+            text-align: center;
+            font-size: 18px;
+        }
+        .hide-icon{
+            transform: scale(0);
+            opacity: 0;
+            visibility: hidden;
+        }
+        .show-icon{
+            transform: scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div id="bg">
+        <div id="view">
+            <div id="icon">
+                <svg width="140" height="140" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" id="loading-svg" class="show-icon">
+                    <path d="M 48.97 15.03 A 24 24 0 1 1 15.03 48.97" fill="none" stroke="#888" stroke-width="6" stroke-linecap="round">
+                        <animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="1.2s"
+                            repeatCount="indefinite" />
+                    </path>
+                </svg>
+                <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"  id="success-svg" class="hide-icon">
+                    <circle cx="70" cy="70" r="50" fill="#4CAF50" />
+                    <path d="M50 70 L65 85 L90 60" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <circle cx="70" cy="5" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="116" cy="24" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="135" cy="70" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="116" cy="116" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="70" cy="135" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="24" cy="116" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="5" cy="70" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="24" cy="24" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="93" cy="12" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="128" cy="43" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="128" cy="97" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="93" cy="128" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="47" cy="128" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="12" cy="97" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="12" cy="43" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="47" cy="12" r="1.5" fill="#ffc36b" opacity="0.4" />
+                </svg>
+                <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"  id="error-svg" class="hide-icon">
+                    <circle cx="70" cy="70" r="50" fill="#F44336" />
+                    <path d="M55 55 L85 85 M85 55 L55 85" stroke="white" stroke-width="8" stroke-linecap="round" fill="none" />
+                    <circle cx="70" cy="5" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="116" cy="24" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="135" cy="70" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="116" cy="116" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="70" cy="135" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="24" cy="116" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="5" cy="70" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="24" cy="24" r="3" fill="#348bef" opacity="0.6" />
+                    <circle cx="93" cy="12" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="128" cy="43" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="128" cy="97" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="93" cy="128" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="47" cy="128" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="12" cy="97" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="12" cy="43" r="1.5" fill="#ffc36b" opacity="0.4" />
+                    <circle cx="47" cy="12" r="1.5" fill="#ffc36b" opacity="0.4" />
+                </svg>
+            </div>
+            <span id="title"></span>
+            <span id="desc"></span>
+        </div>
+    </div>
+    <script>
+        const states = {
+            "loading": {
+                svg: "loading-svg",
+                title: "正在验证邮箱",
+                desc: "正在验证您的邮箱，请稍候。。。",
+                color1: "#434547",
+                color2: "#6c757d"
+            },
+            "success": {
+                svg: "success-svg",
+                title: "邮箱验证成功",
+                desc: "您的邮箱已成功验证，感谢您的注册。",
+                color1: "#28a745",
+                color2: "#555"
+            },
+            "error": {
+                svg: "error-svg",
+                title: "邮箱验证失败",
+                desc: "邮箱验证失败，请检查是否为最新邮件。",
+                color1: "#dc3545",
+                color2: "#555"
+            }
+        }
+        function renderingUI(state){
+            const info = states[state]
+            for (let i of ["loading-svg", "success-svg", "error-svg"]){
+                const icon = document.getElementById(i)
+                if (info.svg == i){
+                    icon.classList.remove("hide-icon")
+                    icon.classList.add("show-icon")
+                }else{
+                    icon.classList.remove("show-icon")
+                    icon.classList.add("hide-icon")
+                }
+            }
+            document.getElementById("title").innerHTML = info.title
+            document.getElementById("title").style.color = info.color1
+            document.getElementById("desc").innerHTML = info.desc
+            document.getElementById("desc").style.color = info.color2
+        }
+        renderingUI("loading")
+        
+        function ajax(options) {
+            const defaults = {
+                method: 'GET',
+                url: '',
+                data: null,
+                dataType: 'json',
+                contentType: 'application/json',
+                timeout: 5000,
+                success: function () { },
+                error: function () { }
+            };
+
+            const settings = { ...defaults, ...options };
+            const xhr = new XMLHttpRequest();
+            let requestUrl = settings.url;
+            let requestBody = null;
+
+            if (settings.method.toUpperCase() === 'GET' && settings.data) {
+                const params = new URLSearchParams(settings.data).toString();
+                requestUrl += (requestUrl.includes('?') ? '&' : '?') + params;
+            } else if (settings.method.toUpperCase() === 'POST' && settings.data) {
+                if (settings.contentType === 'application/json') {
+                    requestBody = JSON.stringify(settings.data);
+                } else if (settings.contentType === 'application/x-www-form-urlencoded') {
+                    requestBody = new URLSearchParams(settings.data).toString();
+                }
+            }
+
+            xhr.open(settings.method, requestUrl, true);
+            if (settings.method.toUpperCase() === 'POST') {
+                xhr.setRequestHeader('Content-Type', settings.contentType);
+            }
+
+            xhr.timeout = settings.timeout;
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    if (xhr.status >= 200 && xhr.status < 300) {
+                        let responseData = xhr.responseText;
+                        try {
+                            if (settings.dataType === 'json' && responseData.trim() !== '') {
+                                responseData = JSON.parse(responseData);
+                            }
+                        } catch (e) {
+                            console.warn('Failed to parse response as JSON:', e);
+                        }
+                        settings.success(responseData, xhr);
+                    } else {
+                        settings.error(xhr.status, xhr.statusText, xhr);
+                    }
+                }
+            };
+
+            xhr.onerror = () => settings.error(0, 'Network Error', xhr);
+            xhr.ontimeout = () => settings.error(0, 'Request Timeout', xhr);
+
+            xhr.send(requestBody);
+        }
+        
+        let code = ""
+        for (let i of window.location.search.slice(1).split('&')){
+            if (i.startsWith("code=")){
+                code = i.slice(5)
+            }
+        }
+        window.addEventListener('load', function () {
+            if (code == ""){
+                renderingUI('error')
+            }
+            ajax({
+                method: 'POST',
+                url: '/api/auth/email/verify_code',
+                data: { code: code },
+                contentType: 'application/json',
+                dataType: 'json',
+                success: function (response, xhr) {
+                    if (response && response.message === 'success') {
+                        renderingUI('success');
+                    } else {
+                        renderingUI('error');
+                    }
+                },
+                error: function (status, statusText, xhr) {
+                    console.error('验证失败:', status, statusText);
+                    renderingUI('error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1031 1022">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2, .cls-3, .cls-4 {
+        font-family: SimHei, SimHei;
+        font-size: 88px;
+      }
+
+      .cls-3 {
+        fill: #86878c;
+      }
+
+      .cls-5 {
+        fill: #eaebef;
+      }
+
+      .cls-6 {
+        fill: #e9ebef;
+      }
+
+      .cls-4 {
+        fill: #83858a;
+      }
+    </style>
+  </defs>
+  <g>
+    <rect class="cls-1" x="17" y="17" width="997" height="988" rx="187.3" ry="187.3"/>
+    <path class="cls-6" d="M826.7,34c45.49,0,88.26,17.71,120.42,49.88,32.17,32.17,49.88,74.93,49.88,120.42v613.4c0,45.49-17.71,88.26-49.88,120.42-32.17,32.17-74.93,49.88-120.42,49.88H204.3c-45.49,0-88.26-17.71-120.42-49.88-32.17-32.17-49.88-74.93-49.88-120.42V204.3c0-45.49,17.71-88.26,49.88-120.42,32.17-32.17,74.93-49.88,120.42-49.88h622.4M826.7,0H204.3C91.47,0,0,91.47,0,204.3v613.4c0,112.83,91.47,204.3,204.3,204.3h622.4c112.83,0,204.3-91.47,204.3-204.3V204.3c0-112.83-91.47-204.3-204.3-204.3h0Z"/>
+  </g>
+  <rect class="cls-6" x="170.25" y="203" width="692" height="162" rx="73.5" ry="73.5"/>
+  <rect class="cls-5" x="168.75" y="648" width="692" height="171" rx="85.5" ry="85.5"/>
+  <rect class="cls-5" x="168.75" y="421" width="692" height="171" rx="85.5" ry="85.5"/>
+  <text class="cls-3" transform="translate(229.65 319.51)"><tspan x="0" y="0">段落文本</tspan></text>
+  <text class="cls-4" transform="translate(233.6 540.76)"><tspan x="0" y="0">段落文本</tspan></text>
+  <text class="cls-2" transform="translate(237.54 768.72)"><tspan x="0" y="0">段落文本</tspan></text>
+</svg>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 1023">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #c2c1c1;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-1, .cls-3 {
+        fill: #fff;
+        stroke-width: 21px;
+      }
+
+      .cls-4 {
+        fill: #dddddc;
+      }
+
+      .cls-2 {
+        fill: #b1f2d5;
+        stroke: #fff;
+      }
+
+      .cls-5 {
+        fill: #8bd5b5;
+      }
+
+      .cls-3 {
+        stroke: #c2c2c1;
+      }
+    </style>
+  </defs>
+  <rect class="cls-2" x=".5" y=".5" width="1031" height="1022" rx="204.3" ry="204.3"/>
+  <path class="cls-1" d="M613.88,200.54h-338.45c-12.13,0-21.97,9.84-21.97,21.97v577.97c0,12.13,9.84,21.97,21.97,21.97h481.14c12.13,0,21.97-9.84,21.97-21.97v-440.32l-164.66-159.62Z"/>
+  <path class="cls-3" d="M613.88,210.3v152.96c0,5.38,4.22,9.74,9.43,9.74h145.79c8.36,0,12.58-10.42,6.71-16.58l-145.79-152.96c-5.92-6.21-16.14-1.88-16.14,6.84Z"/>
+  <rect class="cls-4" x="343.7" y="395.89" width="180.77" height="24.13" rx="12.06" ry="12.06"/>
+  <rect class="cls-4" x="343.7" y="493.36" width="344.68" height="24.13" rx="12.06" ry="12.06"/>
+  <rect class="cls-4" x="343.7" y="590.83" width="344.68" height="24.13" rx="12.06" ry="12.06"/>
+  <rect class="cls-4" x="343.62" y="688.3" width="344.68" height="24.13" rx="12.06" ry="12.06"/>
+  <path class="cls-5" d="M789,355.97l242.5,234.86v237.93s-14.44,193.74-204.3,193.74h-359.9l-201.06-190.3,494.04,1.15s28.15-6.32,28.72-33.32,0-444.06,0-444.06Z"/>
+</svg>
