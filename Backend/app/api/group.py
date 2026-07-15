@@ -18,6 +18,9 @@ from app.models.users import User
 
 from app.schemas import group as group_schemas
 
+from app.cores.group_operations import execute_operation, get_operation_list
+import app.cores.group_operation_actions
+
 router = APIRouter(prefix="/api/group", tags=["group"], route_class=LoggedRoute)
 
 
@@ -50,6 +53,56 @@ def get_user_list(group_id: int, skip: int = 0, limit: int = 20, db: Session = D
 
     return response
 
+
+@router.post("/operation")
+def execute_group_operation(
+    request: group_schemas.GroupOperationRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """执行组操作（通过装饰器注册的操作）"""
+    if not group_repo.is_user_admin(db, current_user.id):
+        raise HTTPException(status_code=403, detail="无权限")
+
+    group = group_repo.get_group_by_id(db, request.group_id)
+    if not group:
+        raise HTTPException(status_code=404, detail="组不存在")
+
+    # 校验用户是否在组中
+    user_ids = request.user_ids
+    if not user_ids:
+        group_users = group_repo.get_users_by_group_id(db, request.group_id, 0, 10000)
+        user_ids = [gu.user_id for gu in group_users]
+        if not user_ids:
+            user_ids = [current_user.id]
+
+    for user_id in user_ids:
+        if not group_repo.get_group_user_by_ids(db, request.group_id, user_id):
+            raise HTTPException(status_code=400, detail=f"用户 {user_id} 不在组中")
+
+    try:
+        success = execute_operation(
+            request.operation,
+            db,
+            request.group_id,
+            user_ids,
+            **request.params or {}
+        )
+        return {
+            "message": "success",
+            "data": {"success": success}
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+
+@router.get("/operations")
+def list_operations():
+    """获取可用的组操作列表"""
+    return {
+        "message": "success",
+        "data": get_operation_list()
+    }
 
 @router.get("/{group_id}")
 def get_group(group_id: int, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
@@ -203,4 +256,5 @@ def update_user_power(request: group_schemas.UpdateUserPower, db: Session = Depe
     return {
         "message": "success"
     }
+
 
