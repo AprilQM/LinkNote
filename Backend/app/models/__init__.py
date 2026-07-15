@@ -8,4 +8,5 @@ from app.models.tags import Tag, TagsUser
 from app.models.users import User
 from app.models.settings import Settings
 from app.models.notifications import Notification
+from app.models.analytics import VisitLog
 
