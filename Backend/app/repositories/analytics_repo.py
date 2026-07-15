@@ -20,6 +20,13 @@ class AnalyticsRepo:
         return log
 
     @staticmethod
+    def get_last_visit(db: Session, visitor_id: str, path: str = "") -> Optional[VisitLog]:
+        q = db.query(VisitLog).filter(VisitLog.visitor_id == visitor_id)
+        if path:
+            q = q.filter(VisitLog.path == path)
+        return q.order_by(VisitLog.created_at.desc()).first()
+
+    @staticmethod
     def get_visit_count(db: Session, start_ts: int, end_ts: int) -> int:
         return db.query(func.count(VisitLog.id)).filter(
             VisitLog.created_at >= start_ts,

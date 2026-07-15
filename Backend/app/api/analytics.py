@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Request
+﻿from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 from typing import Optional
 import time, math
@@ -8,6 +8,13 @@ from app.cores.auth import get_current_user
 from app.models.users import User
 from app.repositories.analytics_repo import AnalyticsRepo
 from app.cores.log import LoggedRoute
+from pydantic import BaseModel
+
+
+class DurationUpdate(BaseModel):
+    visitor_id: str = ""
+    duration: int = 0
+    path: str = ""
 
 router = APIRouter(prefix="/api/analytics", tags=["analytics"], route_class=LoggedRoute)
 
@@ -40,10 +47,10 @@ def _get_period_range(period: str) -> tuple:
         return today_start, now
 
 
-@router.post("/track")
-def track_visit(path: str, ip: str = "", user_agent: str = "",
-                visitor_id: str = "", referer: str = "",
-                db: Session = Depends(get_db)):
+@router.api_route("/track", methods=["GET", "POST"])
+def track_visit(path: str = "", ip: str = "", user_agent: str = "",
+                    visitor_id: str = "", referer: str = "",
+                    db: Session = Depends(get_db)):
     """记录页面访问"""
     AnalyticsRepo.create_visit_log(
         db, path=path, ip=ip or "unknown",
@@ -52,6 +59,17 @@ def track_visit(path: str, ip: str = "", user_agent: str = "",
         referer=referer or None
     )
     return {"message": "success"}
+
+
+@router.post("/update-duration", tags=["analytics"])
+def update_duration(data: DurationUpdate, db: Session = Depends(get_db)):
+    """更新最近一条访问记录的停留时长"""
+    last_log = AnalyticsRepo.get_last_visit(db, data.visitor_id, data.path)
+    if last_log:
+        last_log.duration = data.duration
+        db.commit()
+        return {"message": "success", "data": {"success": True}}
+    return {"message": "success", "data": {"success": False}}
 
 
 @router.get("/summary")
@@ -194,3 +212,4 @@ async def _count_sio_rooms(sio):
         return len(sio.rooms)
     except:
         return 0
+

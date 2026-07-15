@@ -1,4 +1,4 @@
-<template>
+﻿<template>
     <div class="loading" v-if="isLoading && isShow">
         <img src="@/assets/loading/loading.svg" class="circle">
     </div>
@@ -97,6 +97,7 @@ import { onMounted, ref, computed } from 'vue'
 
 const isLoading = ref(true)
 const isShow = ref(true)
+const loadingTasks = ref(0)
 
 const periods = [
     { key: "today", label: "今日" },
@@ -206,10 +207,12 @@ async function fetchLogs() {
 async function switchPeriod(p) {
     period.value = p
     logPage.value = 1
+    isLoading.value = true
     await fetchSummary()
     await fetchTrends()
     await fetchRankings()
     await fetchLogs()
+    isLoading.value = false
 }
 
 function formatTime(ts) {
@@ -219,8 +222,10 @@ function formatTime(ts) {
 }
 
 onMounted(async () => {
-    const timer = setTimeout(() => { isLoading.value = false; clearTimeout(timer) }, 500)
+    isLoading.value = true
+    api.get("/analytics/track", { path: "/admin/data" }).catch(() => {})
     await switchPeriod("today")
+    isLoading.value = false
 })
 </script>
 
@@ -309,4 +314,6 @@ onMounted(async () => {
 .pagination button:disabled { opacity: 0.5; cursor: not-allowed; }
 .pagination button:hover:not(:disabled) { background: var(--primary-grey_6); }
 .pagination span { font-size: 13px; color: var(--primary-grey_2); }
+.loading { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.circle { width: 50px; height: 50px; }
 </style>
