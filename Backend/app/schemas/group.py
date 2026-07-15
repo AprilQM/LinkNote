@@ -29,3 +29,10 @@ class UpdateUserPower(BaseModel):
     group_id: int
     user_id: int
     user_power: Literal[0, 1] = 0
+
+
+class GroupOperationRequest(BaseModel):
+    operation: str
+    group_id: int
+    user_ids: list[int] = []
+    params: dict = {}

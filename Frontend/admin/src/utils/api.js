@@ -1,18 +1,29 @@
-import axios from 'axios'
+﻿import axios from 'axios'
 
 // 创建axios实例
 const apiClient = axios.create({
   // 基础URL，可以在一个地方统一修改
-  baseURL: 'http://139.224.222.205/api',
+  baseURL: '/api',
   timeout: 10000, // 请求超时时间
   headers: {
     'Content-Type': 'application/json'
   }
 })
 
+// 导出基础URL（不含/api路径）用于其他用途
+export const BASE_URL = ''
+
 // 请求拦截器：自动添加token
 apiClient.interceptors.request.use(
   (config) => {
+    // 打印请求详情，便于调试分页参数
+    console.log('🔍 API请求详情:', {
+      url: config.url,
+      method: config.method,
+      params: config.params,
+      data: config.data
+    });
+    
     try {
       // 从localStorage获取token，因为useUserStore将token保存在localStorage中
       const userStr = localStorage.getItem('user')
