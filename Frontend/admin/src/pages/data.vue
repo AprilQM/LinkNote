@@ -48,11 +48,11 @@
                         <line x1="0" y1="170" x2="600" y2="170" stroke="#ccc" stroke-width="1" />
                         <polyline :points="svgMainLine" fill="none" stroke="#007bff" stroke-width="2" />
                         <polyline v-if="svgCompareLine" :points="svgCompareLine" fill="none" stroke="#fd7e14" stroke-width="2" stroke-dasharray="5,3" />
-                        <text v-for="(t, i) in chartLabels" :key="'x'+i"
-                            :x="i * svgW / (chartLabels.length - 1 || 1)" y="185"
-                            text-anchor="middle" font-size="10" fill="#666">{{ t }}</text>
                     </svg>
                 </div>
+            <div class="chart-xaxis">
+                <span v-for="(t, i) in chartLabels" :key="'x'+i" class="x-label">{{ t }}</span>
+            </div>
             </div>
             <div class="chart-empty" v-else>
                 <p>暂无趋势数据</p>
@@ -421,5 +421,8 @@ onMounted(async () => {
 .y-tick { position: absolute; left: 0; right: 0; transform: translateY(-50%); }
 .y-label { font-size: 10px; color: #888; position: absolute; right: 4px; top: 0; transform: translateY(-50%); }
 .chart-svg { flex: 1; height: 200px; display: block; }
+.chart-xaxis { display: flex; justify-content: space-between; padding: 0 4px; }
+.x-label { font-size: 10px; color: #666; flex: 1; text-align: center; }
+
 
 </style>
