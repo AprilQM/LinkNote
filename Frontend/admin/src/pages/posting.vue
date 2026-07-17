@@ -11,7 +11,7 @@
             </div>
             <div class="info">
                 <div class="user-info">
-                    <img class="user-image" :src="getFullImageUrl(item.author.avatar)" @error="(e) => e.target.src = '@/assets/image/user.svg'"/>
+                    <img class="user-image" :src="getFullImageUrl(item.author.avatar)" @error="(e) => e.target.src = defaultAvatar"/>
                     <p class="user-name">{{ item.author.username }}</p>
                 </div>
                 <div class="check">
@@ -63,6 +63,7 @@
 </template>
 
 <script setup>
+import defaultAvatar from '@/assets/image/user.svg'
 import Loading from '@/components/loading.vue';
 import { onMounted, ref } from 'vue';
 import dayjs from 'dayjs'; // 引入dayjs
@@ -596,3 +597,4 @@ function reallocatePosts() {
   background-color: #c82333;
 }
 </style>
+
