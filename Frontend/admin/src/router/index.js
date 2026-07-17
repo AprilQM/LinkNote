@@ -1,69 +1,69 @@
-import User from '@/pages/user.vue'
+﻿import User from '@/pages/user.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import Data from '@/pages/data.vue'
 import Post from '@/pages/post.vue'
-import Print from '@/pages/print.vue'
-// 注意：不要把App.vue作为admin布局组件！建议新建AdminLayout（下面会说明）
+// 娉ㄦ剰锛氫笉瑕佹妸App.vue浣滀负admin甯冨眬缁勪欢锛佸缓璁柊寤篈dminLayout锛堜笅闈細璇存槑锛?
 import AdminLayout from '@/layouts/AdminLayout.vue' 
 import Label from '@/pages/label.vue'
 import Group from '@/pages/group.vue'
-import Page from '@/pages/page.vue'
 import posted from '@/pages/posted.vue'
 import posting from '@/pages/posting.vue'
 
 const router = createRouter({
-  history: createWebHistory('/admin/'),
+  history: createWebHistory(),
   routes: [
     {
       path: '/',
-      redirect: '/user' // 访问/admin时默认跳转到user页面
+      redirect: '/admin/user' // 閲嶅畾鍚戝埌/admin涓昏矾鐢?
     },
     {
-      path:'/user',
-      name:'user',
-      component:User
-    },
-    {
-      path:'/label',
-      name:'label',
-      component:Label
-    },
-    {
-      path:'/data',
-      name:'data',
-      component:Data
-    },
-    {
-      path:'/post',
-      name:'post',
-      component:Post,
+      path:'/admin',
+      name:'admin',
       children:[
+        // 宓屽瀛愯矾鐢憋細path涓嶈鍔?锛屾渶缁堣矾寰勬槸 /admin + 瀛恜ath
         {
-          name:'posted',
-          path:'posted',
-          component:posted
+          name:'user',
+          path:'user', // 淇锛?user 鈫?user
+          component:User
         },
         {
-          name:'posting',
-          path:'posting',
-          component:posting
+          name:'label',
+          path:'label', // 淇锛?report 鈫?report
+          component:Label
+        },
+        {
+          name:'data',
+          path:'data', // 淇锛?data 鈫?data
+          component:Data
+        },
+        {
+          name:'post',
+          path:'post', // 淇锛?post 鈫?post
+          component:Post,
+          children:[
+            {
+              name:'posted',
+              path:'posted',
+              component:posted
+            },
+            {
+              name:'posting',
+              path:'posting',
+              component:posting
+            }
+          ]
+        },
+        {
+          name:'group',
+          path:'group', // 淇锛?notice 鈫?notice
+          component:Group
+        },
+        // 鍙€夛細璁块棶/admin鏃堕粯璁よ烦杞埌user椤甸潰
+        {
+          path: '',
+          redirect: 'user'
         }
       ]
-    },
-    {
-      path:'/print',
-      name:'print',
-      component:Print
-    },
-    {
-      path:'/group',
-      name:'group',
-      component:Group
-    },
-    {
-      path:'/page',
-      name:'page',
-      component:Page
     }
   ]
 })

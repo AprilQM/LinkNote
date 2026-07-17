@@ -1,4 +1,4 @@
-# main.py
+﻿# main.py
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -50,7 +50,7 @@ app.add_middleware(
 )
 
 # ================ 注册路由 ================
-from app.api import user, auth, encrypt, file, tag, post, comment, chat, notification, esp, group
+from app.api import user, auth, encrypt, file, tag, post, comment, chat, notification, esp, group, analytics
 
 app.include_router(user.router)
 app.include_router(auth.router)
@@ -63,6 +63,7 @@ app.include_router(chat.router)
 app.include_router(notification.router)
 app.include_router(esp.router)
 app.include_router(group.router)
+app.include_router(analytics.router)
 
 # ================ Socket.IO 配置 ================
 # 导入 Socket.IO 服务器和事件处理器
@@ -78,3 +79,4 @@ socket_app = socketio.ASGIApp(
 
 if __name__ == "__main__":
     uvicorn.run("main:socket_app", host="0.0.0.0", port=8080, workers=int(os.getenv("WORKERS", "1")))
+

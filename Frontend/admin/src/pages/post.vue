@@ -31,17 +31,17 @@ onMounted(() => {
     isLoading.value = false; // 置为false，组件会被销毁
     clearTimeout(timer); // 清除定时器（避免内存泄漏）
   }, 500); // 这里的3000是毫秒，可根据需求调整（比如2000=2秒）
-   router.push('/post/posting');
+   router.push({ name: 'posting' });
 });
 const manage= ref(1)
 function tomode(){
     if (manage.value==0){
 
         manage.value=1-manage.value
-        router.push('/post/posting');
+        router.push({ name: 'posting' });
     }else{
         manage.value=1-manage.value
-        router.push('/post/posted');
+        router.push({ name: 'posted' });
     }
 
 }
@@ -99,8 +99,9 @@ function tomode(){
     .mainpost-content{
         width: 100%;
         height: 100%;
-        padding: 0px 13px;
+        padding: 0 24px;
         overflow: hidden;
     }
 
 </style>
+

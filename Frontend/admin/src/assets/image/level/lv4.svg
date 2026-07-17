@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_1" data-name="图层 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 87.7 31.85">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #e3f2fd;
+      }
+
+      .cls-2 {
+        fill: #1565c0;
+        stroke: #90caf9;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <rect class="cls-2" x=".5" y=".5" width="86.7" height="30.85" rx="6.22" ry="6.22"/>
+  <polygon class="cls-1" points="18.75 6.55 13.81 25.26 27.31 25.26 28.26 21.64 19.59 21.64 23.58 6.55 18.75 6.55"/>
+  <polygon class="cls-1" points="33.05 11.15 34.73 25.26 39.86 25.26 49.03 11.15 44.34 11.15 38.54 20.86 37.83 11.15 33.05 11.15"/>
+  <polygon class="cls-1" points="49.34 20.32 48.04 25.26 52.74 25.26 54.04 20.32 49.34 20.32"/>
+  <path class="cls-1" d="M71.51,18.05l1.81-10.24h-4.58l-9.95,10.12-.58,3.3h8.45l-.72,4.07h4.3l.72-4.07h2.38l.56-3.19h-2.38ZM67.2,18.05h-5.08l6.19-6.32-1.11,6.32Z"/>
+</svg>

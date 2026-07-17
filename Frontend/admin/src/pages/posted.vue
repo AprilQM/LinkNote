@@ -4,14 +4,14 @@
     </div>
     <div class="content" v-if="!isLoading" >
         <div class="post" v-for="item in posting_list[page]" v-if="Object.keys(posting_list).length!=0" @click="openPostPreview(item.postId)">
-            <img class="post-image" :src="getFullImageUrl(item.content.cover)" @error="(e) => e.target.src = '@/assets/image/test2.webp'" />
+            <img class="post-image" :src="getFullImageUrl(item.content.cover)" @error="(e) => e.target.src = '/src/assets/image/test2.webp'" />
             <div class="post-info">
                 <h3 class="title">{{ item.content.title }}</h3>
                 <p class="post-time">{{ formatTimestampWithDayjs(item.time) }}</p>
             </div>
             <div class="info">
                 <div class="user-info">
-                    <img class="user-image" :src="getFullImageUrl(item.author.avatar)" @error="(e) => e.target.src = '@/assets/image/user.svg'"/>
+                    <img class="user-image" :src="getFullImageUrl(item.author.avatar)" @error="(e) => e.target.src = defaultAvatar"/>
                     <p class="user-name">{{ item.author.username }}</p>
                 </div>
                 <div class="check">
@@ -25,9 +25,9 @@
     </div>
     <div class="next-page-box" v-if="!isLoading">
         <div class="to-next">
-            <img class="logo" src="@/assets/image/logo/last_page.svg" @click="to_last"></img>
+            <img class="logo" src="/src/assets/image/logo/last_page.svg" @click="to_last"></img>
             <p>第 {{ page }} 页</p>
-            <img class="logo" src="@/assets/image/logo/next_page.svg" @click="to_next"></img>
+            <img class="logo" src="/src/assets/image/logo/next_page.svg" @click="to_next"></img>
         </div>
     </div>
 
@@ -62,10 +62,11 @@
 </template>
 
 <script setup>
+import defaultAvatar from '/src/assets/image/user.svg'
 import Loading from '@/components/loading.vue';
 import { onMounted, ref } from 'vue';
 import dayjs from 'dayjs'; // 引入dayjs
-import api from '@/utils/api';
+import api, { BASE_URL } from '@/utils/api';
 import { useUrlUtil } from '@/utils/urlUtil';
 
 const isLoading = ref(true)
@@ -96,11 +97,11 @@ onMounted(() => {
 });
 
 const getFullImageUrl = (path) => {
-    if (!path) return '@/assets/image/test2.webp';
+    if (!path) return '/src/assets/image/test2.webp';
     if (path.startsWith('http://') || path.startsWith('https://')) {
         return path;
     }
-    const baseUrl = 'http://139.224.222.205'; // 去掉末尾的/
+    const baseUrl = BASE_URL; // 去掉末尾的/
     // 拼接时自动处理路径开头的/
     return baseUrl + (path.startsWith('/') ? path : '/' + path);
 };
@@ -299,6 +300,7 @@ function reallocatePosts() {
 .content{
   flex: 1; /* 自动填充剩余高度，不挤压分页栏 */
   width: 100%;
+    padding: 0 24px;
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(300px,300px));
   grid-template-rows: 330px;
@@ -570,3 +572,7 @@ function reallocatePosts() {
   background-color: #c82333;
 }
 </style>
+
+
+
+

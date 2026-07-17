@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, Query, Response, Request
-from fastapi.responses import StreamingResponse, FileResponse
+from fastapi.responses import StreamingResponse, FileResponse, Response
 
 from sqlalchemy.orm import Session
 
@@ -121,6 +121,10 @@ def get_link_note_team():
     path = os.getenv("STATIC_PATH", "./") + "link_note_team.jpg"
     return FileResponse(path)
 
+
+@router.head("/compressed/{file_id}")
+async def head_compressed_image(file_id: str):
+    return Response(status_code=200)
 
 @router.get("/compressed/{file_id}")
 async def download_compressed_image(
