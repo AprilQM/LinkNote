@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from "vue-router"
+﻿import { createRouter, createWebHistory } from "vue-router"
 
 const Chat = () => import("@/pages/chat.vue")
 const Forum = () => import("@/pages/forum.vue")
@@ -19,6 +19,7 @@ import { useUser } from "@/stores/useUserStore"
 import { useAuth } from "@/stores/useAuthStore"
 
 import { removeLoadedIconFonts } from "@/utils/iconManager"
+import { trackWithUser, reportDuration, getVisitorId } from "@/composables/useAnalytics"
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -187,5 +188,36 @@ router.beforeEach((to, from, next) => {
 
   next()
 })
+
+
+
+// ---- 页面埋点 ----
+
+// 页面离开时上报停留时长
+window.addEventListener('beforeunload', () => { reportDuration() })
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') reportDuration()
+})
+
+// 路由切换埋点
+router.afterEach((to, from) => {
+  // 离开旧页面时上报停留时长
+  if (from && from.fullPath && from.fullPath !== '/') {
+    reportDuration()
+  }
+  // 进入新页面时记录访问
+  if (to && to.fullPath) {
+    trackWithUser(to.fullPath)
+  }
+})
+
+// 启动时自动记录当前页面
+setTimeout(() => {
+  if (!document.querySelector('script[data-analytics-loaded]')) {
+    const s = document.createElement('script')
+    s.setAttribute('data-analytics-loaded', '1')
+    trackWithUser(window.location.pathname)
+  }
+}, 200)
 
 export default router
