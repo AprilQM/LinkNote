@@ -34,18 +34,25 @@
                 </div>
             </div>
             <div class="chart-body" v-if="chartData.length">
-                <svg :viewBox="'0 0 ' + svgW + ' ' + svgH" class="chart-svg" preserveAspectRatio="none">
-                    <line v-for="(tick, ti) in yTicks" :key="'y'+ti"
-                        :x1="0" :y1="tick.y" :x2="svgW" :y2="tick.y"
-                        stroke="#e8e8e8" stroke-width="1" stroke-dasharray="3,3" />
-                    <text v-for="(tick, ti) in yTicks" :key="'yl'+ti"
-                        :x="0" :y="tick.y - 3" font-size="9" fill="#999">{{ tick.label }}</text>
-                    <polyline :points="svgMainLine" fill="none" stroke="#007bff" stroke-width="2" />
-                    <polyline v-if="svgCompareLine" :points="svgCompareLine" fill="none" stroke="#fd7e14" stroke-width="2" stroke-dasharray="5,3" />
-                    <text v-for="(t, i) in chartLabels" :key="'x'+i"
-                        :x="i * svgW / (chartLabels.length - 1 || 1)" y="220"
-                        text-anchor="middle" font-size="10" fill="#666">{{ t }}</text>
-                </svg>
+                <div class="chart-wrapper">
+                    <div class="chart-yaxis" style="position:relative;width:36px;flex-shrink:0">
+                        <div v-for="(tick, ti) in yTicks" :key="'y'+ti"
+                             class="y-tick" :style="{ top: ((svgH - 30 - (tick.label / Math.max(...chartData.map(d=>d[chartType]||0),1)) * (svgH - 50)) / svgH * 100) + '%' }">
+                            <span class="y-label" style="font-size:10px;color:#888">{{ tick.label }}</span>
+                        </div>
+                    </div>
+                    <svg :viewBox="'0 0 ' + svgW + ' ' + svgH" class="chart-svg" preserveAspectRatio="none" style="flex:1;height:200px">
+                        <line v-for="(tick, ti) in yTicks" :key="'y'+ti"
+                            :x1="0" :y1="svgH - 30 - (tick.label / Math.max(...chartData.map(d=>d[chartType]||0),1)) * (svgH - 50)"
+                            :x2="svgW" :y2="svgH - 30 - (tick.label / Math.max(...chartData.map(d=>d[chartType]||0),1)) * (svgH - 50)"
+                            stroke="#e8e8e8" stroke-width="1" stroke-dasharray="3,3" />
+                        <polyline :points="svgMainLine" fill="none" stroke="#007bff" stroke-width="2" />
+                        <polyline v-if="svgCompareLine" :points="svgCompareLine" fill="none" stroke="#fd7e14" stroke-width="2" stroke-dasharray="5,3" />
+                        <text v-for="(t, i) in chartLabels" :key="'x'+i"
+                            :x="i * svgW / (chartLabels.length - 1 || 1)" y="210"
+                            text-anchor="middle" font-size="10" fill="#666">{{ t }}</text>
+                    </svg>
+                </div>
             </div>
             <div class="chart-empty" v-else>
                 <p>暂无趋势数据</p>
@@ -59,7 +66,7 @@
                 <div class="bar-row" v-for="(r, i) in pageRank" :key="i">
                     <span class="bar-label">{{ i+1 }}. {{ r.path }}</span>
                     <div class="bar-track">
-                        <div class="bar-fill" :style="{ width: (r.pv / maxPagePv * 100) + '%' }"></div>
+                        <div class="bar-fill" :style="{ width: (r.pv / maxPagePv * 100) + '%', background: barColors[i % barColors.length] }"></div>
                         <span class="bar-value">{{ r.pv }}</span>
                     </div>
                 </div>
@@ -88,7 +95,8 @@
                     <tr v-if="!ipRank.length"><td colspan="3" class="empty-cell">暂无数据</td></tr>
                 </table>
             </div>
-        
+        </div>
+
         <div class="log-section">
             <h3>访问日志 <span class="log-count">(共 {{ logTotal }} 条)</span>
                 <button class="export-btn" @click="exportLogs">导出 TXT</button>
@@ -107,8 +115,8 @@
                 <button :disabled="logPage <= 1" @click="logPage--; fetchLogs()">上一页</button>
                 <span>{{ logPage }} / {{ Math.ceil(logTotal / logLimit) }}</span>
                 <button :disabled="logPage * logLimit >= logTotal" @click="logPage++; fetchLogs()">下一页</button>
-            </div>
         </div>
+</div>
 </div>
 </template>
 
@@ -148,6 +156,7 @@ const logPage = ref(1)
 const logLimit = 15
 
 const svgW = 600
+const barColors = ["#007bff", "#28a745", "#fd7e14", "#dc3545", "#6f42c1", "#17a2b8", "#ffc107", "#e83e8c", "#20c997", "#6610f2"]
 const maxPagePv = computed(() => Math.max(...pageRank.value.map(r => r.pv), 1))
 const svgH = 200
 
