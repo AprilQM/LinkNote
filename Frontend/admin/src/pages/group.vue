@@ -1149,7 +1149,7 @@ const executeGroupOp = async (operation) => {
     height: 50px;
 }
 
-$112px;
+.content{
     padding: 20px;
     max-width: 1700px;
     margin: 0 auto;
