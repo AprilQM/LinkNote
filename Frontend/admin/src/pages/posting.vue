@@ -67,7 +67,7 @@ import defaultAvatar from '/src/assets/image/user.svg'
 import Loading from '@/components/loading.vue';
 import { onMounted, ref } from 'vue';
 import dayjs from 'dayjs'; // 引入dayjs
-import api from '@/utils/api';
+import api, { BASE_URL } from '@/utils/api';
 import { useUrlUtil } from '@/utils/urlUtil';
 
 const isLoading = ref(true)
@@ -102,7 +102,7 @@ const getFullImageUrl = (path) => {
     if (path.startsWith('http://') || path.startsWith('https://')) {
         return path;
     }
-    const baseUrl = 'http://139.224.222.205'; // 去掉末尾的/
+    const baseUrl = BASE_URL; // 去掉末尾的/
     // 拼接时自动处理路径开头的/
     return baseUrl + (path.startsWith('/') ? path : '/' + path);
 };
@@ -597,5 +597,6 @@ function reallocatePosts() {
   background-color: #c82333;
 }
 </style>
+
 
 
