@@ -13,6 +13,7 @@ export const useUser = defineStore("user", {
         experience: 0,
         slogan: "",
         is_admin: false,
+        is_system:false,
         is_ban: false,
         avatar: "/api/file/default_avatar",
         background: "/api/file/default_background",
@@ -41,6 +42,7 @@ export const useUser = defineStore("user", {
                 this.experience = user.experience
                 this.slogan = user.slogan
                 this.is_admin = user.is_admin
+                this.is_system = user.is_system
                 this.is_ban = user.is_ban
                 this.avatar = user.avatar
                 this.background = user.background

@@ -207,12 +207,10 @@ async function fetchLogs() {
 async function switchPeriod(p) {
     period.value = p
     logPage.value = 1
-    isLoading.value = true
     await fetchSummary()
     await fetchTrends()
     await fetchRankings()
     await fetchLogs()
-    isLoading.value = false
 }
 
 function formatTime(ts) {
@@ -224,7 +222,10 @@ function formatTime(ts) {
 onMounted(async () => {
     isLoading.value = true
     api.get("/analytics/track", { path: "/admin/data" }).catch(() => {})
-    await switchPeriod("today")
+    await fetchSummary()
+    await fetchTrends()
+    await fetchRankings()
+    await fetchLogs()
     isLoading.value = false
 })
 </script>
