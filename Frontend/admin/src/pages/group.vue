@@ -1067,7 +1067,7 @@ const executeGroupOp = async (operation) => {
 <style scoped>
 /* 定义组件内使用的CSS变量 */
 .group-container {
-    padding: 0 12px;
+    padding: 0 4px;
     --primary-green: #28a745;
     --primary-orange: #fd7e14;
     --primary-purple: #6f42c1;
@@ -1730,6 +1730,7 @@ $112px;
 .op-btn-remove-tag { background-color: #dc3545; }
 .op-btn-remove-tag:hover:not(:disabled) { background-color: #c82333; }
 </style>
+
 
 
 

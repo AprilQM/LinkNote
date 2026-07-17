@@ -311,7 +311,7 @@ onMounted(async () => {
 
 <style scoped>
 .data-container {
-    padding: 0 12px;
+    padding: 0 4px;
     max-width: 1700px;
     margin: 0 auto;
 }
@@ -426,5 +426,6 @@ onMounted(async () => {
 
 
 </style>
+
 
 
