@@ -45,10 +45,11 @@
                         <line v-for="(tick, ti) in yTicks" :key="'y'+ti"
                             :x1="0" :y1="tick.y" :x2="svgW" :y2="tick.y"
                             stroke="#e8e8e8" stroke-width="1" stroke-dasharray="3,3" />
+                        <line x1="0" y1="170" x2="600" y2="170" stroke="#ccc" stroke-width="1" />
                         <polyline :points="svgMainLine" fill="none" stroke="#007bff" stroke-width="2" />
                         <polyline v-if="svgCompareLine" :points="svgCompareLine" fill="none" stroke="#fd7e14" stroke-width="2" stroke-dasharray="5,3" />
                         <text v-for="(t, i) in chartLabels" :key="'x'+i"
-                            :x="i * svgW / (chartLabels.length - 1 || 1)" y="210"
+                            :x="i * svgW / (chartLabels.length - 1 || 1)" y="185"
                             text-anchor="middle" font-size="10" fill="#666">{{ t }}</text>
                     </svg>
                 </div>
@@ -65,9 +66,10 @@
                 <div class="bar-row" v-for="(r, i) in pageRank" :key="i">
                     <span class="bar-label">{{ i+1 }}. {{ r.path }}</span>
                     <div class="bar-track">
-                        <div class="bar-fill" :style="{ width: (r.pv / maxPagePv * 100) + '%', background: barColors[i % barColors.length] }"></div>
+                        <div class="bar-fill" :style="{ width: (r.pv / maxPagePv * 100) + '%', background: barColors[i % barColors.length] }">
                         <span class="bar-value">{{ r.pv }}</span>
                     </div>
+                        </div>
                 </div>
             </div>
             <div class="chart-empty" v-else><p>暂无数据</p></div>
@@ -405,8 +407,8 @@ onMounted(async () => {
 .bar-row { display: flex; align-items: center; margin-bottom: 8px; font-size: 13px; }
 .bar-label { width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 0; }
 .bar-track { flex: 1; height: 22px; background: var(--primary-grey_7); border-radius: 4px; position: relative; overflow: visible; }
-.bar-fill { height: 100%; background: #007bff; border-radius: 4px; transition: width 0.4s; min-width: 4px; }
-.bar-value { position: absolute; right: -40px; top: 2px; font-size: 12px; color: var(--primary-grey_1); font-weight: 600; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s; position: relative; overflow: visible; }
+.bar-value { position: absolute; right: 4px; top: 2px; font-size: 11px; color: #fff; font-weight: 600; text-shadow: 0 0 2px rgba(0,0,0,0.5); }
 .export-btn {
     float: right; padding: 4px 12px; border-radius: 4px; font-size: 12px;
     cursor: pointer; border: 1px solid var(--primary-grey_4); background: white; color: var(--primary-grey_1);
