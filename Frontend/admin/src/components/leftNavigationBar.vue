@@ -14,13 +14,10 @@
       <RouterLink :to="{name:'label'}" class="navigate" :class="{ active: number === 2 }" @click="button2()">
         <p class="text">标签管理</p>
       </RouterLink>
-      <RouterLink :to="{name:'page'}" class="navigate" :class="{ active: number === 3 }" @click="button3()">
-        <p class="text">文件管理</p>
-      </RouterLink>
-      <RouterLink :to="{name:'data'}" class="navigate" :class="{ active: number === 3 }" @click="button4()">
+      <RouterLink :to="{name:'data'}" class="navigate" :class="{ active: number === 3 }" @click="button3()">
         <p class="text">网站&用户统计</p>
       </RouterLink>
-      <RouterLink :to="{name:'post'}" class="navigate" :class="{ active: number === 4 }" @click="button5()">
+      <RouterLink :to="{name:'post'}" class="navigate" :class="{ active: number === 4 }" @click="button4()">
         <p class="text">帖子管理</p>
       </RouterLink>
       </div>
@@ -37,7 +34,6 @@
   function button2(){ number.value=2 }
   function button3(){ number.value=3 }
   function button4(){ number.value=4 }
-  function button5(){ number.value=5 }
   </script>
 
 <style scoped>

@@ -311,9 +311,7 @@ onMounted(async () => {
 
 <style scoped>
 .data-container {
-    padding: 0;
-    max-width: 1700px;
-    margin: 0 auto;
+    padding: 0 48px;
 }
 .header h1 { font-size: 35px; color: black; margin: 0 0 20px 0; }
 .period-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
@@ -330,7 +328,7 @@ onMounted(async () => {
     gap: 16px; margin-bottom: 32px;
 }
 .metric-card {
-    background: white; border-radius: 10px; padding: 0 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
     text-align: center;
 }
@@ -339,7 +337,7 @@ onMounted(async () => {
 .metric-sub { font-size: 12px; color: var(--primary-grey_3); margin-top: 4px; }
 
 .chart-section {
-    background: white; border-radius: 10px; padding: 0 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
     margin-bottom: 32px;
 }
@@ -361,7 +359,7 @@ onMounted(async () => {
     display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;
 }
 .rank-col {
-    background: white; border-radius: 10px; padding: 0 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
 }
 .rank-col h3 { font-size: 16px; color: var(--primary-blue_1); margin: 0 0 12px 0; }
@@ -376,7 +374,7 @@ onMounted(async () => {
 .empty-cell { text-align: center; color: var(--primary-grey_3); padding: 30px !important; }
 
 .log-section {
-    background: white; border-radius: 10px; padding: 0 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
 }
 .log-section h3 { font-size: 16px; color: var(--primary-blue_1); margin: 0 0 12px 0; }
@@ -399,7 +397,7 @@ onMounted(async () => {
 
 /* === 新增页面样式 - 不修改原有 CSS === */
 .page-bar-section {
-    background: white; border-radius: 10px; padding: 0 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
     margin-bottom: 32px;
 }
