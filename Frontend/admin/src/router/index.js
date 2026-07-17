@@ -6,7 +6,6 @@ import Post from '@/pages/post.vue'
 import AdminLayout from '@/layouts/AdminLayout.vue' 
 import Label from '@/pages/label.vue'
 import Group from '@/pages/group.vue'
-import Page from '@/pages/page.vue'
 import posted from '@/pages/posted.vue'
 import posting from '@/pages/posting.vue'
 
@@ -58,11 +57,6 @@ const router = createRouter({
           name:'group',
           path:'group', // 淇锛?notice 鈫?notice
           component:Group
-        },
-        {
-          name:'page',
-          path:'page', // 淇锛?user_active 鈫?user_active
-          component:Page
         },
         // 鍙€夛細璁块棶/admin鏃堕粯璁よ烦杞埌user椤甸潰
         {

@@ -17,10 +17,10 @@
       <RouterLink :to="{name:'page'}" class="navigate" :class="{ active: number === 3 }" @click="button3()">
         <p class="text">文件管理</p>
       </RouterLink>
-      <RouterLink :to="{name:'data'}" class="navigate" :class="{ active: number === 4 }" @click="button4()">
+      <RouterLink :to="{name:'data'}" class="navigate" :class="{ active: number === 3 }" @click="button4()">
         <p class="text">网站&用户统计</p>
       </RouterLink>
-      <RouterLink :to="{name:'post'}" class="navigate" :class="{ active: number === 5 }" @click="button5()">
+      <RouterLink :to="{name:'post'}" class="navigate" :class="{ active: number === 4 }" @click="button5()">
         <p class="text">帖子管理</p>
       </RouterLink>
       </div>
