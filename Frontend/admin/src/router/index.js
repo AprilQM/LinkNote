@@ -1,9 +1,8 @@
-import User from '@/pages/user.vue'
+﻿import User from '@/pages/user.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import Data from '@/pages/data.vue'
 import Post from '@/pages/post.vue'
-import Print from '@/pages/print.vue'
-// 注意：不要把App.vue作为admin布局组件！建议新建AdminLayout（下面会说明）
+// 娉ㄦ剰锛氫笉瑕佹妸App.vue浣滀负admin甯冨眬缁勪欢锛佸缓璁柊寤篈dminLayout锛堜笅闈細璇存槑锛?
 import AdminLayout from '@/layouts/AdminLayout.vue' 
 import Label from '@/pages/label.vue'
 import Group from '@/pages/group.vue'
@@ -16,31 +15,31 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: '/admin/user' // 重定向到/admin主路由
+      redirect: '/admin/user' // 閲嶅畾鍚戝埌/admin涓昏矾鐢?
     },
     {
       path:'/admin',
       name:'admin',
       children:[
-        // 嵌套子路由：path不要加/，最终路径是 /admin + 子path
+        // 宓屽瀛愯矾鐢憋細path涓嶈鍔?锛屾渶缁堣矾寰勬槸 /admin + 瀛恜ath
         {
           name:'user',
-          path:'user', // 修正：/user → user
+          path:'user', // 淇锛?user 鈫?user
           component:User
         },
         {
           name:'label',
-          path:'label', // 修正：/report → report
+          path:'label', // 淇锛?report 鈫?report
           component:Label
         },
         {
           name:'data',
-          path:'data', // 修正：/data → data
+          path:'data', // 淇锛?data 鈫?data
           component:Data
         },
         {
           name:'post',
-          path:'post', // 修正：/post → post
+          path:'post', // 淇锛?post 鈫?post
           component:Post,
           children:[
             {
@@ -56,21 +55,16 @@ const router = createRouter({
           ]
         },
         {
-          name:'print',
-          path:'print', // 修正：/print → print
-          component:Print
-        },
-        {
           name:'group',
-          path:'group', // 修正：/notice → notice
+          path:'group', // 淇锛?notice 鈫?notice
           component:Group
         },
         {
           name:'page',
-          path:'page', // 修正：/user_active → user_active
+          path:'page', // 淇锛?user_active 鈫?user_active
           component:Page
         },
-        // 可选：访问/admin时默认跳转到user页面
+        // 鍙€夛細璁块棶/admin鏃堕粯璁よ烦杞埌user椤甸潰
         {
           path: '',
           redirect: 'user'

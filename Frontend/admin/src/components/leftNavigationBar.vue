@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="left-navigation">
       <div class="icon">
         <img src="../assets/image/logo/image.svg" class="icon-image" />
@@ -8,27 +8,24 @@
       
       <div class="btn" :style="top1"></div>
       <RouterLink :to="{name:'user'}" class="navigate" :class="{ active: number === 0 }" @click="button0()">
-        <p class="text">用户管理</p>
+        <p class="text">鐢ㄦ埛绠＄悊</p>
       </RouterLink>
       <RouterLink :to="{name:'group'}" class="navigate" :class="{ active: number === 1 }" @click="button1()">
-        <p class="text">组管理</p>
+        <p class="text">缁勭鐞?/p>
       </RouterLink>
       <RouterLink :to="{name:'label'}" class="navigate" :class="{ active: number === 2 }" @click="button2()">
-        <p class="text">标签管理</p>
+        <p class="text">鏍囩绠＄悊</p>
       </RouterLink>
       <RouterLink :to="{name:'page'}" class="navigate" :class="{ active: number === 3 }" @click="button3()">
-        <p class="text">文件管理</p>
+        <p class="text">鏂囦欢绠＄悊</p>
       </RouterLink>
       <RouterLink :to="{name:'data'}" class="navigate" :class="{ active: number === 4 }" @click="button4()">
-        <p class="text">网站&用户统计</p>
+        <p class="text">缃戠珯&鐢ㄦ埛缁熻</p>
       </RouterLink>
       <RouterLink :to="{name:'post'}" class="navigate" :class="{ active: number === 5 }" @click="button5()">
-        <p class="text">帖子管理</p>
+        <p class="text">甯栧瓙绠＄悊</p>
       </RouterLink>
-      <RouterLink :to="{name:'print'}" class="navigate" :class="{ active: number === 6 }" @click="button6()">
-        <p class="text">公告&日志</p>
-      </RouterLink>
-  </div>
+      </div>
 </template>
 
 <script setup>
@@ -59,10 +56,7 @@
   function button5(){
     number.value=5
   }
-  function button6(){
-    number.value=6
-  }
-</script>
+  </script>
 
 <style scoped>
   .left-navigation{
@@ -80,13 +74,13 @@
     height: 80px;
     position: absolute;  
     display: flex;
-    justify-content: center;  /* 水平居中 */
-    align-items: center;      /* 垂直居中 */
+    justify-content: center;  /* 姘村钩灞呬腑 */
+    align-items: center;      /* 鍨傜洿灞呬腑 */
     transition: 0.2s;
     background-color: var(--primary-blue_5);
     top:var(--top-number);
     cursor: default;
-    user-select: none; /* 禁止选中文字 */
+    user-select: none; /* 绂佹閫変腑鏂囧瓧 */
     outline: none; 
   }
 
@@ -104,11 +98,11 @@
   .navigate{
     position: relative;
 
-    margin: 0px 0; /* 上下间距15px，可根据需求调整数值 */
-     /* 文字离左侧的距离，让排版更整齐 */
+    margin: 0px 0; /* 涓婁笅闂磋窛15px锛屽彲鏍规嵁闇€姹傝皟鏁存暟鍊?*/
+     /* 鏂囧瓧绂诲乏渚х殑璺濈锛岃鎺掔増鏇存暣榻?*/
     cursor: default;
-    user-select: none; /* 禁止选中文字 */
-    outline: none; /* 去掉焦点边框 */
+    user-select: none; /* 绂佹閫変腑鏂囧瓧 */
+    outline: none; /* 鍘绘帀鐒︾偣杈规 */
     pointer-events: auto; 
     height: 80px;
     display: flex;
@@ -150,3 +144,4 @@
 
   
 </style>
+

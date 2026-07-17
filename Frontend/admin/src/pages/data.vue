@@ -311,7 +311,7 @@ onMounted(async () => {
 
 <style scoped>
 .data-container {
-    padding: 20px;
+    padding: 0 24px;
     max-width: 1700px;
     margin: 0 auto;
 }
@@ -330,7 +330,7 @@ onMounted(async () => {
     gap: 16px; margin-bottom: 24px;
 }
 .metric-card {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 0 24px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
     text-align: center;
 }
@@ -339,7 +339,7 @@ onMounted(async () => {
 .metric-sub { font-size: 12px; color: var(--primary-grey_3); margin-top: 4px; }
 
 .chart-section {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 0 24px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
     margin-bottom: 24px;
 }
@@ -361,7 +361,7 @@ onMounted(async () => {
     display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;
 }
 .rank-col {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 0 24px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
 }
 .rank-col h3 { font-size: 16px; color: var(--primary-blue_1); margin: 0 0 12px 0; }
@@ -376,7 +376,7 @@ onMounted(async () => {
 .empty-cell { text-align: center; color: var(--primary-grey_3); padding: 30px !important; }
 
 .log-section {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 0 24px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
 }
 .log-section h3 { font-size: 16px; color: var(--primary-blue_1); margin: 0 0 12px 0; }
@@ -399,7 +399,7 @@ onMounted(async () => {
 
 /* === 新增页面样式 - 不修改原有 CSS === */
 .page-bar-section {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 0 24px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
     margin-bottom: 24px;
 }
@@ -426,3 +426,4 @@ onMounted(async () => {
 
 
 </style>
+

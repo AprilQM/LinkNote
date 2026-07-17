@@ -99,8 +99,9 @@ function tomode(){
     .mainpost-content{
         width: 100%;
         height: 100%;
-        padding: 0px 13px;
+        padding: 0 24px;
         overflow: hidden;
     }
 
 </style>
+

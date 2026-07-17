@@ -300,6 +300,7 @@ function reallocatePosts() {
 .content{
   flex: 1; /* 自动填充剩余高度，不挤压分页栏 */
   width: 100%;
+    padding: 0 24px;
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(300px,300px));
   grid-template-rows: 330px;
@@ -571,6 +572,7 @@ function reallocatePosts() {
   background-color: #c82333;
 }
 </style>
+
 
 
 
