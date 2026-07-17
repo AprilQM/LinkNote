@@ -1067,7 +1067,7 @@ const executeGroupOp = async (operation) => {
 <style scoped>
 /* 定义组件内使用的CSS变量 */
 .group-container {
-    padding: 8px 24px;
+    padding: 12px 24px;
     --primary-green: #28a745;
     --primary-orange: #fd7e14;
     --primary-purple: #6f42c1;
