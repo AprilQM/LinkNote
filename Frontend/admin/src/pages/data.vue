@@ -43,8 +43,7 @@
                     </div>
                     <svg :viewBox="'0 0 ' + svgW + ' ' + svgH" class="chart-svg" preserveAspectRatio="none" style="flex:1;height:200px">
                         <line v-for="(tick, ti) in yTicks" :key="'y'+ti"
-                            :x1="0" :y1="svgH - 30 - (tick.label / Math.max(...chartData.map(d=>d[chartType]||0),1)) * (svgH - 50)"
-                            :x2="svgW" :y2="svgH - 30 - (tick.label / Math.max(...chartData.map(d=>d[chartType]||0),1)) * (svgH - 50)"
+                            :x1="0" :y1="tick.y" :x2="svgW" :y2="tick.y"
                             stroke="#e8e8e8" stroke-width="1" stroke-dasharray="3,3" />
                         <polyline :points="svgMainLine" fill="none" stroke="#007bff" stroke-width="2" />
                         <polyline v-if="svgCompareLine" :points="svgCompareLine" fill="none" stroke="#fd7e14" stroke-width="2" stroke-dasharray="5,3" />
@@ -414,5 +413,11 @@ onMounted(async () => {
     margin-left: 8px; font-weight: normal;
 }
 .export-btn:hover { background: var(--primary-grey_6); }
+
+.chart-wrapper { display: flex; align-items: stretch; gap: 4px; margin-top: -20px; }
+.chart-yaxis { position: relative; width: 36px; flex-shrink: 0; }
+.y-tick { position: absolute; left: 0; right: 0; transform: translateY(-50%); }
+.y-label { font-size: 10px; color: #888; position: absolute; right: 4px; top: 0; transform: translateY(-50%); }
+.chart-svg { flex: 1; height: 200px; display: block; }
 
 </style>

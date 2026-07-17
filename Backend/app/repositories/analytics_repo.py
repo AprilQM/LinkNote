@@ -8,10 +8,11 @@ import time
 class AnalyticsRepo:
     @staticmethod
     def create_visit_log(db: Session, path: str, ip: str, user_agent: Optional[str] = None,
-                         visitor_id: Optional[str] = None, referer: Optional[str] = None):
+                         visitor_id: Optional[str] = None, referer: Optional[str] = None, user_id: Optional[int] = None):
         log = VisitLog(
             path=path, ip=ip, user_agent=user_agent,
             visitor_id=visitor_id, referer=referer,
+            user_id=user_id,
             created_at=int(time.time())
         )
         db.add(log)
