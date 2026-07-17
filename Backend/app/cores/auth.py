@@ -60,6 +60,9 @@ async def get_current_user(
             detail="用户被封禁",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    # add is_admin/is_ban from group repo
+    user.is_admin = group_repo.is_user_admin(db, user.id)
+    user.is_ban = group_repo.is_user_ban(db, user.id)
 
     return user
 

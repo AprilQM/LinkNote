@@ -50,14 +50,20 @@ class AnalyticsRepo:
     @staticmethod
     def get_new_visitor_count(db: Session, start_ts: int, end_ts: int) -> int:
         """新访客：在本时间段内首次出现的visitor_id"""
-        sub = db.query(VisitLog.visitor_id).filter(
-            VisitLog.created_at < start_ts
-        ).distinct().subquery()
-        return db.query(func.count(func.distinct(VisitLog.visitor_id))).filter(
-            VisitLog.created_at >= start_ts,
-            VisitLog.created_at < end_ts,
-            ~VisitLog.visitor_id.in_(db.query(sub.c.visitor_id))
-        ).scalar() or 0
+        from sqlalchemy import text
+        sql = text("""
+            SELECT COUNT(DISTINCT v.visitor_id)
+            FROM visit_logs v
+            LEFT JOIN (
+                SELECT DISTINCT visitor_id FROM visit_logs
+                WHERE created_at < :start_ts AND visitor_id IS NOT NULL AND visitor_id != ''
+            ) old ON v.visitor_id = old.visitor_id
+            WHERE v.created_at >= :start_ts AND v.created_at < :end_ts
+            AND v.visitor_id IS NOT NULL AND v.visitor_id != ''
+            AND old.visitor_id IS NULL
+        """)
+        result = db.execute(sql, {"start_ts": start_ts, "end_ts": end_ts})
+        return result.scalar() or 0
 
     @staticmethod
     def get_avg_duration(db: Session, start_ts: int, end_ts: int) -> float:
