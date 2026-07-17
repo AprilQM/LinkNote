@@ -4,7 +4,7 @@
     </div>
     <div class="content" v-if="!isLoading" >
         <div class="post" v-for="item in posting_list[page]" v-if="Object.keys(posting_list).length!=0" @click="openPostPreview(item.postId)">
-            <img class="post-image" :src="getFullImageUrl(item.content.cover)" @error="(e) => e.target.src = '@/assets/image/test2.webp'" />
+            <img class="post-image" :src="getFullImageUrl(item.content.cover)" @error="(e) => e.target.src = '/src/assets/image/test2.webp'" />
             <div class="post-info">
                 <h3 class="title">{{ item.content.title }}</h3>
                 <p class="post-time">{{ formatTimestampWithDayjs(item.time) }}</p>
@@ -25,9 +25,9 @@
     </div>
     <div class="next-page-box" v-if="!isLoading">
         <div class="to-next">
-            <img class="logo" src="@/assets/image/logo/last_page.svg" @click="to_last"></img>
+            <img class="logo" src="/src/assets/image/logo/last_page.svg" @click="to_last"></img>
             <p>第 {{ page }} 页</p>
-            <img class="logo" src="@/assets/image/logo/next_page.svg" @click="to_next"></img>
+            <img class="logo" src="/src/assets/image/logo/next_page.svg" @click="to_next"></img>
         </div>
     </div>
 
@@ -62,7 +62,7 @@
 </template>
 
 <script setup>
-import defaultAvatar from '@/assets/image/user.svg'
+import defaultAvatar from '/src/assets/image/user.svg'
 import Loading from '@/components/loading.vue';
 import { onMounted, ref } from 'vue';
 import dayjs from 'dayjs'; // 引入dayjs
@@ -97,7 +97,7 @@ onMounted(() => {
 });
 
 const getFullImageUrl = (path) => {
-    if (!path) return '@/assets/image/test2.webp';
+    if (!path) return '/src/assets/image/test2.webp';
     if (path.startsWith('http://') || path.startsWith('https://')) {
         return path;
     }
@@ -571,4 +571,5 @@ function reallocatePosts() {
   background-color: #c82333;
 }
 </style>
+
 

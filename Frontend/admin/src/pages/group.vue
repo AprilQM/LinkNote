@@ -36,9 +36,9 @@
     </div>
     <div class="next-page-box" v-if="!isLoading">
         <div class="to-next">
-            <img class="logo" src="@/assets/image/logo/last_page.svg" @click="to_last"></img>
+            <img class="logo" src="/src/assets/image/logo/last_page.svg" @click="to_last"></img>
             <p>第 {{ page }} 页</p>
-            <img class="logo" src="@/assets/image/logo/next_page.svg" @click="to_next"></img>
+            <img class="logo" src="/src/assets/image/logo/next_page.svg" @click="to_next"></img>
         </div>
     </div>
 
@@ -101,9 +101,9 @@
                 <!-- 默认组成员分页控件 -->
                 <div class="default-member-pagination" v-if="defaultGroupTotal > defaultGroupLimit">
                     <div class="to-next">
-                        <img class="logo" src="@/assets/image/logo/last_page.svg" @click="to_last_default_member"></img>
+                        <img class="logo" src="/src/assets/image/logo/last_page.svg" @click="to_last_default_member"></img>
                         <p>第 {{ defaultGroupPage }} 页</p>
-                        <img class="logo" src="@/assets/image/logo/next_page.svg" @click="to_next_default_member"></img>
+                        <img class="logo" src="/src/assets/image/logo/next_page.svg" @click="to_next_default_member"></img>
                     </div>
                 </div>
             </div>
@@ -136,9 +136,9 @@
                     <!-- 成员分页控件 -->
                     <div class="next-page-box" v-if="selectedGroup && selectedGroup.id !== 265280824434816 && memberTotal > memberLimit">
                         <div class="to-next">
-                            <img class="logo" src="@/assets/image/logo/last_page.svg" @click="to_last_member"></img>
+                            <img class="logo" src="/src/assets/image/logo/last_page.svg" @click="to_last_member"></img>
                             <p>第 {{ memberPage }} 页</p>
-                            <img class="logo" src="@/assets/image/logo/next_page.svg" @click="to_next_member"></img>
+                            <img class="logo" src="/src/assets/image/logo/next_page.svg" @click="to_next_member"></img>
                         </div>
                     </div>
         </div>
@@ -1729,6 +1729,7 @@ const executeGroupOp = async (operation) => {
 .op-btn-remove-tag { background-color: #dc3545; }
 .op-btn-remove-tag:hover:not(:disabled) { background-color: #c82333; }
 </style>
+
 
 
 
