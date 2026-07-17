@@ -311,9 +311,7 @@ onMounted(async () => {
 
 <style scoped>
 .data-container {
-    padding: 20px;
-    max-width: 1700px;
-    margin: 0 auto;
+    padding: 0 48px;
 }
 .header h1 { font-size: 35px; color: black; margin: 0 0 20px 0; }
 .period-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
@@ -327,10 +325,10 @@ onMounted(async () => {
 
 .metric-grid {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px; margin-bottom: 24px;
+    gap: 16px; margin-bottom: 32px;
 }
 .metric-card {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
     text-align: center;
 }
@@ -339,9 +337,9 @@ onMounted(async () => {
 .metric-sub { font-size: 12px; color: var(--primary-grey_3); margin-top: 4px; }
 
 .chart-section {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
-    margin-bottom: 24px;
+    margin-bottom: 32px;
 }
 .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .chart-tabs { display: flex; gap: 6px; }
@@ -358,10 +356,10 @@ onMounted(async () => {
 .chart-empty { text-align: center; padding: 60px 20px; color: var(--primary-grey_3); }
 
 .rank-section {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;
 }
 .rank-col {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
 }
 .rank-col h3 { font-size: 16px; color: var(--primary-blue_1); margin: 0 0 12px 0; }
@@ -376,7 +374,7 @@ onMounted(async () => {
 .empty-cell { text-align: center; color: var(--primary-grey_3); padding: 30px !important; }
 
 .log-section {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
 }
 .log-section h3 { font-size: 16px; color: var(--primary-blue_1); margin: 0 0 12px 0; }
@@ -399,9 +397,9 @@ onMounted(async () => {
 
 /* === 新增页面样式 - 不修改原有 CSS === */
 .page-bar-section {
-    background: white; border-radius: 10px; padding: 20px;
+    background: white; border-radius: 10px; padding: 16px 36px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
-    margin-bottom: 24px;
+    margin-bottom: 32px;
 }
 .page-bar-section h3 { font-size: 16px; color: var(--primary-blue_1); margin: 0 0 16px 0; }
 .bar-row { display: flex; align-items: center; margin-bottom: 8px; font-size: 13px; }
@@ -426,3 +424,6 @@ onMounted(async () => {
 
 
 </style>
+
+
+

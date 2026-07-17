@@ -890,6 +890,7 @@ const sendToBackend = (action, data) => {
 
 .content {
     overflow-x: hidden;
+    padding: 0 24px;
     overflow-y: auto;
     width: 100%;
     box-sizing: border-box;
@@ -1383,3 +1384,4 @@ const sendToBackend = (action, data) => {
     cursor: default;
 }
 </style>
+
