@@ -132,6 +132,18 @@ class AnalyticsRepo:
         return [{"ip": r[0], "count": r[1]} for r in rows]
 
     @staticmethod
+    def get_user_ranking(db: Session, start_ts: int, end_ts: int, limit: int = 10) -> list:
+        rows = db.query(
+            VisitLog.user_id,
+            func.count(VisitLog.id).label("count")
+        ).filter(
+            VisitLog.created_at >= start_ts,
+            VisitLog.created_at < end_ts,
+            VisitLog.user_id.isnot(None)
+        ).group_by(VisitLog.user_id).order_by(func.count(VisitLog.id).desc()).limit(limit).all()
+        return [{"user_id": r[0], "count": r[1]} for r in rows]
+
+    @staticmethod
     def get_logs(db: Session, skip: int = 0, limit: int = 20) -> list:
         rows = db.query(VisitLog).order_by(VisitLog.created_at.desc()).offset(skip).limit(limit).all()
         return [{

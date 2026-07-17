@@ -49,14 +49,15 @@ def _get_period_range(period: str) -> tuple:
 
 @router.api_route("/track", methods=["GET", "POST"])
 def track_visit(path: str = "", ip: str = "", user_agent: str = "",
-                    visitor_id: str = "", referer: str = "",
+                    visitor_id: str = "", referer: str = "", user_id: int = 0,
                     db: Session = Depends(get_db)):
     """记录页面访问"""
     AnalyticsRepo.create_visit_log(
         db, path=path, ip=ip or "unknown",
         user_agent=user_agent or None,
         visitor_id=visitor_id or None,
-        referer=referer or None
+        referer=referer or None,
+        user_id=user_id if user_id > 0 else None
     )
     return {"message": "success"}
 
@@ -126,6 +127,21 @@ def get_trends(period: str = "today",
         }
     }
 
+
+@router.get("/users")
+def get_user_ranking(period: str = "today", limit: int = 10,
+                     db: Session = Depends(get_db),
+                     current_user: User = Depends(get_current_user)):
+    if not (current_user.is_admin or current_user.id == 1):
+        raise HTTPException(status_code=403, detail="无权限")
+    start_ts, end_ts = _get_period_range(period)
+    data = AnalyticsRepo.get_user_ranking(db, start_ts, end_ts, limit)
+    from app.repositories import user_repo
+    enriched = []
+    for item in data:
+        u = user_repo.get_user_by_id(db, item["user_id"])
+        enriched.append({"user_id": item["user_id"], "username": u.username if u else "未知", "count": item["count"]})
+    return {"message": "success", "data": enriched}
 
 @router.get("/pages")
 def get_page_ranking(period: str = "today", limit: int = 10,

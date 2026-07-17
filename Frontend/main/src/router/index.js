@@ -19,7 +19,7 @@ import { useUser } from "@/stores/useUserStore"
 import { useAuth } from "@/stores/useAuthStore"
 
 import { removeLoadedIconFonts } from "@/utils/iconManager"
-import { trackPageView, reportDuration, getVisitorId } from "@/composables/useAnalytics"
+import { trackWithUser, reportDuration, getVisitorId } from "@/composables/useAnalytics"
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -207,7 +207,7 @@ router.afterEach((to, from) => {
   }
   // 进入新页面时记录访问
   if (to && to.fullPath) {
-    trackPageView(to.fullPath)
+    trackWithUser(to.fullPath)
   }
 })
 
@@ -216,7 +216,7 @@ setTimeout(() => {
   if (!document.querySelector('script[data-analytics-loaded]')) {
     const s = document.createElement('script')
     s.setAttribute('data-analytics-loaded', '1')
-    trackPageView(window.location.pathname)
+    trackWithUser(window.location.pathname)
   }
 }, 200)
 

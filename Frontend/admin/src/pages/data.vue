@@ -35,11 +35,16 @@
             </div>
             <div class="chart-body" v-if="chartData.length">
                 <svg :viewBox="'0 0 ' + svgW + ' ' + svgH" class="chart-svg" preserveAspectRatio="none">
+                    <line v-for="(tick, ti) in yTicks" :key="'y'+ti"
+                        :x1="0" :y1="tick.y" :x2="svgW" :y2="tick.y"
+                        stroke="#e8e8e8" stroke-width="1" stroke-dasharray="3,3" />
+                    <text v-for="(tick, ti) in yTicks" :key="'yl'+ti"
+                        :x="0" :y="tick.y - 3" font-size="9" fill="#999">{{ tick.label }}</text>
                     <polyline :points="svgMainLine" fill="none" stroke="#007bff" stroke-width="2" />
                     <polyline v-if="svgCompareLine" :points="svgCompareLine" fill="none" stroke="#fd7e14" stroke-width="2" stroke-dasharray="5,3" />
                     <text v-for="(t, i) in chartLabels" :key="'x'+i"
                         :x="i * svgW / (chartLabels.length - 1 || 1)" y="220"
-                        text-anchor="middle" font-size="11" fill="#666">{{ t }}</text>
+                        text-anchor="middle" font-size="10" fill="#666">{{ t }}</text>
                 </svg>
             </div>
             <div class="chart-empty" v-else>
@@ -47,15 +52,30 @@
             </div>
         </div>
 
+        <!-- 页面访问排名 - 柱状图 -->
+        <div class="page-bar-section">
+            <h3>页面访问排名</h3>
+            <div class="page-bar-chart" v-if="pageRank.length">
+                <div class="bar-row" v-for="(r, i) in pageRank" :key="i">
+                    <span class="bar-label">{{ i+1 }}. {{ r.path }}</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" :style="{ width: (r.pv / maxPagePv * 100) + '%' }"></div>
+                        <span class="bar-value">{{ r.pv }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-empty" v-else><p>暂无数据</p></div>
+        </div>
+
         <div class="rank-section">
             <div class="rank-col">
-                <h3>页面访问排名</h3>
+                <h3>用户访问排名</h3>
                 <table class="rank-table">
-                    <tr><th>#</th><th>页面</th><th>PV</th></tr>
-                    <tr v-for="(r, i) in pageRank" :key="i">
-                        <td>{{ i + 1 }}</td><td class="rank-path">{{ r.path }}</td><td>{{ r.pv }}</td>
+                    <tr><th>#</th><th>用户</th><th>次数</th></tr>
+                    <tr v-for="(r, i) in userRank" :key="i">
+                        <td>{{ i + 1 }}</td><td class="rank-path">{{ r.username || r.user_id }}</td><td>{{ r.count }}</td>
                     </tr>
-                    <tr v-if="!pageRank.length"><td colspan="3" class="empty-cell">暂无数据</td></tr>
+                    <tr v-if="!userRank.length"><td colspan="3" class="empty-cell">暂无数据</td></tr>
                 </table>
             </div>
             <div class="rank-col">
@@ -68,10 +88,11 @@
                     <tr v-if="!ipRank.length"><td colspan="3" class="empty-cell">暂无数据</td></tr>
                 </table>
             </div>
-        </div>
-
+        
         <div class="log-section">
-            <h3>访问日志 <span class="log-count">(共 {{ logTotal }} 条)</span></h3>
+            <h3>访问日志 <span class="log-count">(共 {{ logTotal }} 条)</span>
+                <button class="export-btn" @click="exportLogs">导出 TXT</button>
+            </h3>
             <table class="log-table">
                 <tr><th>IP</th><th>路径</th><th>时间</th><th>UA</th></tr>
                 <tr v-for="log in logs" :key="log.id">
@@ -88,7 +109,7 @@
                 <button :disabled="logPage * logLimit >= logTotal" @click="logPage++; fetchLogs()">下一页</button>
             </div>
         </div>
-    </div>
+</div>
 </template>
 
 <script setup>
@@ -120,13 +141,30 @@ const chartData = ref([])
 const compareData = ref([])
 const pageRank = ref([])
 const ipRank = ref([])
+const userRank = ref([])
 const logs = ref([])
 const logTotal = ref(0)
 const logPage = ref(1)
 const logLimit = 15
 
 const svgW = 600
+const maxPagePv = computed(() => Math.max(...pageRank.value.map(r => r.pv), 1))
 const svgH = 200
+
+const yTicks = computed(() => {
+    if (!chartData.value.length) return []
+    const vals = chartData.value.map(d => d[chartType.value] || 0)
+    const max = Math.max(...vals, 1)
+    const step = Math.ceil(max / 4)
+    const ticks = []
+    for (let v = 0; v <= max; v += step) {
+        ticks.push({
+            label: v,
+            y: svgH - 30 - (v / max) * (svgH - 50)
+        })
+    }
+    return ticks
+})
 
 const metrics = computed(() => [
     { key: "pv", label: "访问量 PV", value: summary.value.pv || 0, color: "#007bff" },
@@ -140,9 +178,18 @@ const metrics = computed(() => [
 
 const chartLabels = computed(() => {
     if (!chartData.value.length) return []
+    const now = Date.now()
+    const todayStart = new Date()
+    todayStart.setHours(0, 0, 0, 0)
+    const todayTs = Math.floor(todayStart.getTime() / 1000)
     return chartData.value.map((d, i) => {
-        if (period.value === "today") return d.slot + "h"
-        return "第" + (d.slot + 1) + "天"
+        const slotSec = d.slot * (period.value === "today" ? 3600 : 86400)
+        const ts = (todayTs + slotSec) * 1000
+        const dt = new Date(ts)
+        if (period.value === "today") {
+            return String(dt.getHours()).padStart(2, "0") + ":00"
+        }
+        return (dt.getMonth() + 1) + "/" + dt.getDate()
     })
 })
 
@@ -194,6 +241,26 @@ async function fetchRankings() {
     } catch (e) { console.error("rankings error:", e) }
 }
 
+async function fetchUserRanking() {
+    try {
+        const resp = await api.get("/analytics/users", { period: period.value, limit: 10 })
+        if (resp) userRank.value = resp
+    } catch (e) { console.error("user ranking error:", e) }
+}
+
+function exportLogs() {
+    try {
+        const rows = logs.value.map(log => `${log.ip}\t${log.path}\t${formatTime(log.created_at)}\t${log.user_agent || '-'}`)
+        const text = `IP\t路径\t时间\tUA\n${rows.join('\n')}`
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url; a.download = `访问日志_${new Date().toLocaleDateString('zh-CN').replace(/\//g, '-')}.txt`
+        a.click()
+        URL.revokeObjectURL(url)
+    } catch (e) { console.error("export error:", e) }
+}
+
 async function fetchLogs() {
     try {
         const resp = await api.get("/analytics/logs", { page: logPage.value, limit: logLimit })
@@ -210,6 +277,7 @@ async function switchPeriod(p) {
     await fetchSummary()
     await fetchTrends()
     await fetchRankings()
+    await fetchUserRanking()
     await fetchLogs()
 }
 
@@ -225,6 +293,7 @@ onMounted(async () => {
     await fetchSummary()
     await fetchTrends()
     await fetchRankings()
+    await fetchUserRanking()
     await fetchLogs()
     isLoading.value = false
 })
@@ -317,4 +386,24 @@ onMounted(async () => {
 .pagination span { font-size: 13px; color: var(--primary-grey_2); }
 .loading { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
 .circle { width: 50px; height: 50px; }
+
+/* === 新增页面样式 - 不修改原有 CSS === */
+.page-bar-section {
+    background: white; border-radius: 10px; padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid var(--primary-grey_6);
+    margin-bottom: 24px;
+}
+.page-bar-section h3 { font-size: 16px; color: var(--primary-blue_1); margin: 0 0 16px 0; }
+.bar-row { display: flex; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.bar-label { width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 0; }
+.bar-track { flex: 1; height: 22px; background: var(--primary-grey_7); border-radius: 4px; position: relative; overflow: visible; }
+.bar-fill { height: 100%; background: #007bff; border-radius: 4px; transition: width 0.4s; min-width: 4px; }
+.bar-value { position: absolute; right: -40px; top: 2px; font-size: 12px; color: var(--primary-grey_1); font-weight: 600; }
+.export-btn {
+    float: right; padding: 4px 12px; border-radius: 4px; font-size: 12px;
+    cursor: pointer; border: 1px solid var(--primary-grey_4); background: white; color: var(--primary-grey_1);
+    margin-left: 8px; font-weight: normal;
+}
+.export-btn:hover { background: var(--primary-grey_6); }
+
 </style>

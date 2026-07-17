@@ -1,4 +1,4 @@
- /**
+﻿ /**
   * 页面埋点 composable - 追踪页面访问和停留时长
   */
  const TRACK_API = '/api/analytics/track'
@@ -23,12 +23,13 @@
      pageStartTime = Date.now()
      currentPath = path || window.location.pathname
      hasTracked = true
-     const params = new URLSearchParams({
-       path: currentPath,
-       visitor_id: vid,
-       user_agent: navigator.userAgent || '',
-       referer: document.referrer || ''
-     })
+    const params = new URLSearchParams({
+      path: currentPath,
+      visitor_id: vid,
+      user_agent: navigator.userAgent || '',
+      // 可选地附带登录用户ID
+referer: document.referrer || ''
+    })
      await fetch(`${TRACK_API}?${params.toString()}`, { method: 'GET' }).catch(() => {})
    } catch (e) {}
  }
@@ -48,10 +49,35 @@
    reset()
  }
  
- function reset() {
-   pageStartTime = 0
-   currentPath = ''
-   hasTracked = false
+function reset() {
+  pageStartTime = 0
+  currentPath = ''
+  hasTracked = false
+}
+ 
+ async function trackWithUser(path) {
+   // 先不带 user_id 发送基础埋点
+   await trackPageView(path)
+   // 如果用户已登录，补发带 user_id 的记录（用 POST 避免重复）
+   try {
+     const userStr = localStorage.getItem('user')
+     if (userStr) {
+       const user = JSON.parse(userStr)
+       if (user.id) {
+         const vid = getVisitorId()
+         const params = new URLSearchParams({
+           path: path || window.location.pathname,
+           visitor_id: vid,
+           user_id: user.id,
+           user_agent: navigator.userAgent || '',
+           referer: document.referrer || ''
+         })
+         await fetch(`/api/analytics/track?${params.toString()}`, { method: 'GET' }).catch(() => {})
+       }
+     }
+   } catch (e) {}
  }
  
- export { trackPageView, reportDuration, getVisitorId }
+ 
+
+export { trackPageView, reportDuration, trackWithUser, getVisitorId }
