@@ -1,4 +1,4 @@
-from app.repositories import user_repo, group_repo
+﻿from app.repositories import user_repo, group_repo
 from app.cores.auth import get_current_user, create_access_token, TokenData
 from app.database import get_db
 from app.cores.security import verify_password
@@ -42,7 +42,10 @@ def login(request: auth_schema.LoginRequest, req: Request, db: Session = Depends
 
     r.delete(f"rsa_key:{request.identification}")
 
-    password = rsa_decrypt_with_private_key(request.password, private_key)
+    try:
+        password = rsa_decrypt_with_private_key(request.password, private_key)
+    except ValueError:
+        raise HTTPException(400, detail="密码解密失败")
 
     user = user_repo.get_user_by_username(db, username)
     if user is None:
