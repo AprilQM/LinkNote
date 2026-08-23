@@ -1362,6 +1362,7 @@ const executeGroupOp = async (operation) => {
     max-height: 80vh;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     cursor: default;
     user-select: none;
@@ -1465,6 +1466,7 @@ const executeGroupOp = async (operation) => {
     padding: 20px 24px;
     overflow-y: auto;
     flex-grow: 1;
+    min-height: 0;
     cursor: default;
     user-select: none;
     outline: none;
@@ -1546,6 +1548,8 @@ const executeGroupOp = async (operation) => {
     padding: 20px;
     margin: 0 24px 20px 24px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .selector-header {
@@ -1711,11 +1715,11 @@ const executeGroupOp = async (operation) => {
 .group-op-btn:hover {
     background-color: #e0a800 !important;
 }
-.group-op-body { padding: 20px 24px; }
+.group-op-body { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px; }
 .group-op-info { font-size: 15px; color: var(--primary-grey_2); margin-bottom: 20px; font-weight: 500; }
 .group-op-section { background-color: var(--primary-grey_7); border: 1px solid var(--primary-grey_5); border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
 .group-op-title { font-size: 16px; color: var(--primary-blue_1); margin: 0 0 12px 0; font-weight: 600; }
-.group-op-row { display: flex; gap: 12px; align-items: center; }
+.group-op-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .op-input { flex: 1; padding: 10px 14px; border: 2px solid var(--primary-grey_4); border-radius: 6px; font-size: 14px; transition: border-color 0.3s; background-color: white; }
 .op-input:focus { outline: none; border-color: var(--primary-blue_2); box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15); }
 .op-btn { padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; white-space: nowrap; transition: all 0.3s ease; color: white; }

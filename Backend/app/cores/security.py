@@ -1,24 +1,24 @@
-from passlib.context import CryptContext
+﻿from passlib.context import CryptContext
 import os
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# bcrypt 只读取前72字节，新版严格模式拒绝超长密码，设置 truncate_error=False 允许安全截断
+pwd_context = CryptContext(
+    schemes=["bcrypt"],
+    deprecated="auto",
+    bcrypt__truncate_error=False,
+)
 
 
 def hash_password(password: str) -> str:
-    """
-    对明文密码进行哈希
-    """
     salt = os.getenv("PASSWORD_SALT", "")
-    return pwd_context.hash(password+salt)
+    combined = (password + salt)[:72]
+    return pwd_context.hash(combined)
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """
-    验证明文密码与哈希是否匹配（用于登录）
-    verify_password("111111", user_repo.get_user_by_id(db, 254297650536576).password_hash)
-    """
     salt = os.getenv("PASSWORD_SALT", "")
-    return pwd_context.verify(plain_password+salt, hashed_password)
+    combined = (plain_password + salt)[:72]
+    return pwd_context.verify(combined, hashed_password)
 
 
 if __name__ == "__main__":
