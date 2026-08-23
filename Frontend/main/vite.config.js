@@ -1,4 +1,4 @@
-import { fileURLToPath, URL } from 'node:url'
+﻿import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
@@ -18,11 +18,11 @@ export default defineConfig({
     open: true,
     proxy: {
       '/api': {
-        target: 'http://139.224.222.205',
+        target: 'http://127.0.0.1:8080',
         changeOrigin: true,
       },
       '/socket.io': {
-        target: 'http://139.224.222.205',
+        target: 'http://127.0.0.1:8080',
         changeOrigin: true,
         ws: true,
         rewrite: (path) => path
